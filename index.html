@@ -1,0 +1,1309 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="description" content="Paloma Moon is a graphic designer and artist based in Nevada. UX/UI case studies, design and art.">
+<link rel="icon" type="image/svg+xml" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24'%3E%3Cpath fill='%235753d4' d='M20.6 14.6A8.6 8.6 0 0 1 9.4 3.4a8.6 8.6 0 1 0 11.2 11.2z'/%3E%3C/svg%3E">
+<link rel="apple-touch-icon" href="assets/apple-touch-icon.png">
+<meta name="theme-color" content="#8f8df2">
+<meta property="og:type" content="website">
+<meta property="og:title" content="Paloma Moon — Graphic Designer &amp; Artist">
+<meta property="og:description" content="UX/UI case studies, design and art by Paloma Moon.">
+<meta property="og:image" content="assets/og-image.png">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta name="twitter:card" content="summary_large_image">
+<title>Paloma Moon — Graphic Designer &amp; Artist</title>
+<meta name="claude:search" content="Paloma Moon's graphic design portfolio site in periwinkle purple and blush pink: a home page with her name in big an elegant expanded display serif layered in front of and behind a cut-out photo of her, a works page with UX/UI case studies (by hand. and Get Moolah), a coming-soon typeface case study and placeholders for ballpoint pen portraits and Sheppard Contemporary work, an about page with education, tools, experience and awards, and a contact page.">
+
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&family=Fredoka:wght@500&family=Gayathri:wght@400;700&family=Istok+Web:wght@400;700&family=Rubik:wght@700;800;900&family=Plus+Jakarta+Sans:wght@400;500;600;700;800&family=Reenie+Beanie&display=swap" rel="stylesheet">
+<style>
+  *{box-sizing:border-box;margin:0;padding:0}
+  html{scroll-behavior:auto}
+  body{font-family:Inter,system-ui,sans-serif;color:#000;background:#fff;-webkit-font-smoothing:antialiased}
+  img{display:block}
+
+  /* ---------- portfolio site ---------- */
+  /* Big titles are Elanor Extra Bold Italic (Dirtyline Studio), converted to vector outlines in assets/type/ so the font file itself is never served. */
+  :root{
+    --bg:#fbfaff; --peri:#8f8df2; --peri-d:#5753d4; --peri-l:#e4e3ff; --blush:#f8cadb; --ink:#1f1d45; --muted:#5e5c7d;
+    --head:'Rubik',system-ui,sans-serif;
+    --sans:'Plus Jakarta Sans',system-ui,sans-serif; --hand:'Reenie Beanie',cursive;
+    --grain:url("data:image/svg+xml;utf8,<svg xmlns='http://www.w3.org/2000/svg' width='220' height='220'><filter id='n'><feTurbulence type='fractalNoise' baseFrequency='.8' numOctaves='3' stitchTiles='stitch'/><feColorMatrix values='0 0 0 0 0  0 0 0 0 0  0 0 0 0 0  0 0 0 .5 0'/></filter><rect width='100%' height='100%' filter='url(%23n)'/></svg>");
+  }
+  body{background:var(--bg);font-family:var(--sans);color:var(--ink)}
+  .grainy{position:relative;isolation:isolate}
+  .grainy::after{content:"";position:absolute;inset:0;background:var(--grain);opacity:.12;mix-blend-mode:multiply;pointer-events:none;z-index:5}
+  .moon{display:inline-block;width:.95em;height:.95em;vertical-align:-.12em;fill:currentColor}
+
+  .site-nav{position:sticky;top:0;z-index:50;display:flex;align-items:center;justify-content:space-between;gap:16px;
+    padding:14px clamp(16px,4vw,48px);background:rgba(251,250,255,.86);backdrop-filter:blur(12px)}
+  .site-nav .me{font-family:var(--sans);font-size:12px;font-weight:700;letter-spacing:.12em;text-transform:uppercase;color:var(--ink);text-decoration:none;display:flex;align-items:center;gap:.6em}
+  .site-nav .me .moon{color:var(--peri)}
+  .site-nav nav{display:flex;align-items:center;gap:clamp(12px,2.4vw,28px)}
+  .site-nav nav a{font-family:var(--sans);font-size:14px;font-weight:500;color:var(--ink);text-decoration:none;padding:4px 0;border-bottom:2px solid transparent}
+  .site-nav nav a:hover{border-color:var(--peri)}
+  .site-nav nav a.on{border-color:var(--peri-d)}
+  .site-nav nav a.ig{display:grid;place-items:center;border:0;padding:0}
+  .site-nav nav a.ig svg{width:18px;height:18px}
+  @media (max-width:560px){.site-nav .me .role,.site-nav .me .moon{display:none}}
+
+  .view{display:none}.view.show{display:block}
+  .hand{font-family:var(--hand);font-weight:400;color:var(--ink);line-height:1}
+  .sub{font-family:var(--sans);color:var(--muted)}
+  .btn{display:inline-flex;align-items:center;gap:8px;font-family:var(--sans);font-size:15px;font-weight:700;text-decoration:none;
+    padding:12px 22px;border-radius:999px;background:var(--peri-d);color:#fff;transition:transform .2s,background .2s}
+  .btn:hover{transform:translateY(-2px);background:var(--ink)}
+  .btn.ghost{background:transparent;color:var(--ink);box-shadow:inset 0 0 0 1.5px var(--ink)}
+  .btn.ghost:hover{background:var(--ink);color:#fff}
+  .page-title{color:var(--peri-d);font-size:clamp(52px,8vw,118px);line-height:1;font-weight:400}
+  .page-title + .sub{display:block;margin-top:14px;font-size:clamp(17px,1.6vw,20px);max-width:620px;line-height:1.5}
+
+  /* home hero: "Paloma" behind the photo, "Moon" in front */
+  .hero{height:calc(100svh - 52px);min-height:580px;max-height:980px;overflow:hidden;
+    background:radial-gradient(ellipse 60% 70% at 12% 100%,#d9d8ff 0%,transparent 70%),
+               radial-gradient(ellipse 55% 60% at 92% 8%,#fbd9e6 0%,transparent 70%),
+               linear-gradient(180deg,#ffffff 0%,#f3f2ff 100%)}
+  .sr{position:absolute;width:1px;height:1px;overflow:hidden;clip:rect(0 0 0 0);white-space:nowrap}
+  .tsvg{display:block;height:1em;width:auto;max-width:100%;overflow:visible}
+  .hero .word{position:absolute;color:var(--peri-d);font-size:clamp(76px,11.6vw,200px);line-height:1;pointer-events:none}
+  .hero .w1{top:10.5%;left:3vw;z-index:1;color:var(--peri)}
+  .hero .w2{bottom:13%;right:3vw;z-index:3}
+  .hero .me{position:absolute;bottom:0;left:50%;transform:translateX(-50%);left:62%;height:69%;max-width:none;z-index:2;
+    filter:drop-shadow(0 20px 34px rgba(31,29,69,.2))}
+  .hero .hi{position:absolute;top:2.5%;left:clamp(16px,5vw,64px);font-size:clamp(32px,4.4vw,60px);z-index:4;transform:rotate(-3deg)}
+  .hero .guide{position:absolute;top:63%;width:min(24vw,290px);line-height:1.05;left:clamp(16px,5vw,64px);font-size:clamp(26px,3vw,42px);z-index:4;transform:rotate(-4deg);color:var(--peri-d)}
+  .hero .htag{position:absolute;bottom:22px;font-family:var(--sans);font-size:13px;font-weight:600;color:var(--ink);z-index:4;white-space:nowrap;
+    background:rgba(255,255,255,.75);padding:7px 14px;border-radius:999px}
+  .hero .htag.l{left:clamp(16px,4vw,48px)} .hero .htag.r{right:clamp(16px,4vw,48px)}
+  @media (max-width:700px){
+    .hero .word{font-size:16vw}
+    .hero .me{height:56%;left:50%}
+    .hero .w1{top:34%;left:4vw}
+    .hero .w2{bottom:9%;right:4vw;font-size:20vw}
+    .hero .htag.l{display:none}
+    .hero .hi{font-size:30px}
+    .hero .guide{top:calc(4% + 44px);width:auto;font-size:24px;transform:none;color:var(--peri-d)}
+    .hero .htag.r{display:none}
+    .site-nav nav{gap:14px}.site-nav nav a{font-size:13px}.site-nav nav a.ig{display:none}
+  }
+
+
+
+  /* halftone layers behind the name and photo */
+  .hero .ht{position:absolute;z-index:0;height:122%;width:auto;left:-7%;top:-6%;opacity:.17;pointer-events:none;
+    -webkit-mask-image:linear-gradient(90deg,#000 55%,transparent 95%);mask-image:linear-gradient(90deg,#000 55%,transparent 95%)}
+  .hero .hstar{position:absolute;z-index:0;color:var(--peri);opacity:.45;pointer-events:none;animation:twinkle 7s ease-in-out infinite}
+  .hero .hstar.s1{width:150px;right:9%;top:9%}
+  .hero .hstar.s2{width:64px;right:33%;top:20%;color:#e58fb2;animation-delay:-2s}
+  .hero .hstar.s3{width:96px;left:30%;bottom:12%;animation-delay:-4s}
+  .hero .hstar.s4{width:44px;right:5%;top:46%;color:#e58fb2;animation-delay:-5.5s}
+  @keyframes twinkle{0%,100%{transform:scale(1) rotate(0)}50%{transform:scale(.86) rotate(12deg)}}
+  .hero.play .ht{animation:htIn 1.6s ease .9s both}
+  @keyframes htIn{from{opacity:0;translate:-30px 0}to{opacity:.17;translate:0 0}}
+  @media(max-width:700px){.hero .ht{height:95%;left:-30%;top:auto;bottom:0}.hero .hstar.s1{width:90px;top:20%}.hero .hstar.s3{display:none}}
+  @media (prefers-reduced-motion:reduce){.hero .hstar{animation:none}}
+  /* home motion: handwriting writes on, name + photo rise in, moon trails the cursor */
+  @keyframes rise{from{opacity:0;translate:0 70px}to{opacity:1;translate:0 0}}
+  @keyframes fadeUp{from{opacity:0;translate:0 28px}to{opacity:1;translate:0 0}}
+  @keyframes write{from{clip-path:inset(-30% 100% -30% -5%)}to{clip-path:inset(-30% -5% -30% -5%)}}
+  .hero.play .hi{animation:write 1.2s cubic-bezier(.45,.05,.55,.95) .2s both}
+  .hero.play .w1{animation:rise 1s cubic-bezier(.2,.8,.2,1) 1s both}
+  .hero.play .me{animation:fadeUp 1.1s cubic-bezier(.2,.8,.2,1) 1.3s both}
+  .hero.play .w2{animation:rise 1s cubic-bezier(.2,.8,.2,1) 1.6s both}
+  .hero.play .guide{animation:write 1.3s cubic-bezier(.45,.05,.55,.95) 2.3s both}
+  .hero.play .htag{animation:fadeUp .7s ease 2.6s both}
+  .moon-cursor{position:fixed;left:0;top:0;width:22px;height:22px;color:var(--peri);pointer-events:none;z-index:100;opacity:0;
+    transition:opacity .35s;will-change:transform}
+  .moon-cursor svg{width:100%;height:100%;fill:currentColor;filter:drop-shadow(0 2px 6px rgba(87,83,212,.35))}
+  .moon-cursor.on{opacity:.95}
+  .reveal{opacity:0;translate:0 36px;transition:opacity .8s ease,translate .8s cubic-bezier(.2,.8,.2,1)}
+  .reveal.in{opacity:1;translate:0 0}
+  .grid .reveal:nth-child(2){transition-delay:.12s}.grid .reveal:nth-child(3){transition-delay:.24s}
+  @media (prefers-reduced-motion:reduce){.hero.play *{animation:none!important}.moon-cursor{display:none}.reveal{opacity:1;translate:none;transition:none}a.proj:hover,a.proj:hover .pic img{transform:none}}
+  .intro{max-width:980px;margin:0 auto;padding:clamp(64px,10vw,120px) clamp(16px,4vw,48px);text-align:center}
+  .intro p{font-family:var(--sans);font-weight:500;font-size:clamp(24px,3.2vw,38px);line-height:1.3;letter-spacing:-.01em;color:var(--ink)}
+  .intro p em{font-style:normal;background:linear-gradient(transparent 60%,var(--peri-l) 60%)}
+  .intro p.hand{font-family:var(--hand);font-weight:400;margin-top:22px;font-size:34px;color:var(--peri-d)}
+
+  .sec{max-width:1180px;margin:0 auto;padding:0 clamp(16px,4vw,48px) clamp(64px,9vw,110px)}
+  .sec-head{display:flex;align-items:baseline;justify-content:space-between;gap:16px;flex-wrap:wrap}
+  .sec-head h2,.wsec h2{font-family:var(--head);font-weight:800;font-size:clamp(36px,4.6vw,56px);letter-spacing:-.02em;line-height:1;color:var(--ink)}
+  .sec-head a{font-family:var(--sans);font-size:15px;font-weight:700;color:var(--peri-d)}
+
+  /* work */
+  .work{max-width:1180px;margin:0 auto;padding:clamp(40px,7vw,90px) clamp(16px,4vw,48px) clamp(64px,9vw,110px)}
+  .wsec{margin-top:clamp(56px,7vw,88px)}
+  .wsec .sub{margin-top:8px;font-size:16px}
+  .grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(min(100%,280px),1fr));gap:clamp(18px,2.4vw,28px);margin-top:32px}
+  .proj{display:block;text-decoration:none;color:var(--ink);transition:transform .35s cubic-bezier(.2,.8,.2,1)}
+  a.proj:hover{transform:translateY(-8px)}
+  .proj .pic{transition:box-shadow .35s}
+  a.proj:hover .pic{box-shadow:0 18px 36px -14px rgba(87,83,212,.45)}
+  a.proj:hover .go{letter-spacing:.02em}
+  .proj .go{transition:letter-spacing .3s}
+  .proj:focus-visible{outline:3px solid var(--peri-d);outline-offset:6px;border-radius:16px}
+  .proj .pic{position:relative;aspect-ratio:4/3;overflow:hidden;border-radius:16px}
+  .proj .pic img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;transition:transform .5s}
+  a.proj:hover .pic img{transform:scale(1.07)}
+  .proj .info{padding:14px 2px 0;display:grid;gap:5px}
+  .proj .kind{display:flex;gap:6px;flex-wrap:wrap}
+  .proj .kind span{font-size:11px;font-weight:700;padding:4px 10px;border-radius:999px;background:var(--peri-l);color:var(--peri-d)}
+  .proj .kind span+span{background:#fde6ee;color:#b23f6c}
+  .proj h3{font-family:var(--head);font-weight:800;font-size:22px;letter-spacing:-.01em;line-height:1.15}
+  .proj p{font-size:14.5px;color:var(--muted);line-height:1.5}
+  .proj .go{margin-top:2px;font-size:13.5px;font-weight:700;color:var(--peri-d)}
+  .proj.soon{cursor:default}
+  .ph{display:grid;place-items:center;text-align:center;padding:16px;
+    background:linear-gradient(135deg,#f1f0ff 0%,#ffffff 50%,#fdeef4 100%);box-shadow:inset 0 0 0 1.5px #d9d8f5;border-radius:16px}
+  .ph span{font-size:13px;font-weight:600;color:var(--muted);display:grid;gap:8px;justify-items:center}
+  .ph span .moon{width:26px;height:26px;color:var(--peri)}
+  .tiles{display:grid;grid-template-columns:repeat(auto-fill,minmax(min(100%,220px),1fr));gap:16px;margin-top:28px}
+  .tiles .ph{aspect-ratio:4/5}
+  .tiles.wide .ph{aspect-ratio:4/3}
+
+  /* about */
+  .about{max-width:1180px;margin:0 auto;padding:clamp(40px,7vw,90px) clamp(16px,4vw,48px) clamp(64px,9vw,110px)}
+  .about-grid{display:grid;grid-template-columns:minmax(0,5fr) minmax(0,7fr);gap:clamp(32px,6vw,80px);align-items:start;margin-top:48px}
+  @media (max-width:820px){.about-grid{grid-template-columns:1fr}}
+  .polaroid{position:relative;background:#fff;padding:14px 14px 64px;border-radius:4px;transform:rotate(-3deg);
+    box-shadow:0 2px 4px rgba(0,0,0,.05),0 20px 44px rgba(87,83,212,.16);max-width:440px}
+  .polaroid img{width:100%;aspect-ratio:4/5;object-fit:cover;object-position:50% 30%}
+  .polaroid .hand{position:absolute;left:0;right:0;bottom:14px;text-align:center;font-size:36px}
+  .polaroid::before{content:"";position:absolute;top:-14px;left:50%;width:110px;height:30px;transform:translateX(-50%) rotate(4deg);
+    background:rgba(195,194,255,.8);z-index:1}
+  .bio p{font-size:clamp(16px,1.4vw,18px);line-height:1.7;color:var(--ink)}
+  .bio p+p{margin-top:16px}
+  .bio .lead{font-weight:600;font-size:clamp(22px,2.4vw,28px);line-height:1.35;letter-spacing:-.01em}
+  .bio .lead em{font-style:normal;background:linear-gradient(transparent 60%,var(--peri-l) 60%)}
+  .facts{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:12px;margin:28px 0}
+  .facts div{background:linear-gradient(160deg,#fff 0%,#f4f3ff 100%);box-shadow:inset 0 0 0 1px #e6e5fb;border-radius:14px;padding:14px 16px}
+  .facts small{display:block;font-size:11px;font-weight:700;letter-spacing:.1em;text-transform:uppercase;color:var(--peri-d)}
+  .facts b{display:block;margin-top:5px;font-size:15px;font-weight:700;color:var(--ink);line-height:1.35}
+  .facts b span{display:block;font-weight:500;color:var(--muted);font-size:13.5px}
+  .bio h2{font-family:var(--head);font-weight:800;font-size:24px;letter-spacing:-.01em;margin:34px 0 12px}
+  .pills{display:flex;flex-wrap:wrap;gap:8px}
+  .pills span{font-size:14px;font-weight:600;padding:8px 14px;border-radius:999px;background:var(--peri-l);color:var(--peri-d)}
+  .cv{list-style:none;display:grid;gap:14px}
+  .cv li{display:grid;gap:2px;padding-left:18px;position:relative}
+  .cv li::before{content:"";position:absolute;left:0;top:.55em;width:8px;height:8px;border-radius:50%;background:var(--peri)}
+  .cv b{font-size:16px;font-weight:700}
+  .cv span{font-size:14.5px;color:var(--muted)}
+  .funfact{margin:30px 0;padding:18px 20px;border-radius:16px;background:linear-gradient(120deg,var(--peri-l) 0%,#fde6ee 100%);display:flex;gap:14px;align-items:center}
+  .funfact .hand{font-size:30px;color:var(--peri-d);flex-shrink:0}
+  .funfact p{font-size:16px;font-weight:500}
+  .ctas{display:flex;gap:12px;flex-wrap:wrap;margin-top:8px}
+
+  /* contact */
+  .contact.show{display:flex}
+  .contact{min-height:calc(100svh - 52px);flex-direction:column;justify-content:space-between;
+    padding:clamp(40px,7vw,90px) clamp(16px,4vw,48px) 40px;
+    background:radial-gradient(ellipse 70% 60% at 100% 0%,#fbd3e2 0%,transparent 70%),
+               linear-gradient(200deg,#ffffff 0%,#e6e5ff 45%,#a9a7f5 100%)}
+  .contact .page-title .tsvg{margin-left:auto}
+  .contact .page-title + .sub{margin-left:auto;text-align:right;color:var(--ink);font-weight:600}
+  .contact ul{list-style:none;display:grid;gap:16px;margin-top:56px}
+  .contact li small{display:block;font-size:12px;font-weight:700;letter-spacing:.1em;text-transform:uppercase;color:var(--peri-d)}
+  .contact li a{font-family:var(--head);font-weight:700;font-size:clamp(24px,3vw,38px);letter-spacing:-.01em;color:var(--ink);text-decoration:none;border-bottom:2px solid rgba(31,29,69,.2)}
+  .contact li a:hover{border-color:var(--ink)}
+  .contact .note{margin-top:44px;font-size:clamp(28px,3vw,40px);color:var(--ink);max-width:520px;transform:rotate(-2deg)}
+
+  /* call-to-action band on home */
+  .cta-band{margin:0 clamp(16px,4vw,48px) clamp(48px,7vw,80px);border-radius:28px;padding:clamp(48px,8vw,96px) clamp(24px,5vw,64px);
+    background:radial-gradient(ellipse at 0% 0%,#fbd3e2 0%,transparent 55%),linear-gradient(120deg,#c9c8ff 0%,#8f8df2 55%,#5753d4 100%);
+    color:#fff;text-align:center;overflow:hidden}
+  .cta-band h2{font-weight:400;font-size:clamp(34px,5.4vw,76px);line-height:1}
+  .cta-band h2 .tsvg{margin:0 auto}
+  .cta-band p{font-size:clamp(17px,1.8vw,21px);font-weight:500;margin:16px 0 28px;opacity:.95}
+  .cta-band .btn{background:#fff;color:var(--peri-d)}
+  .cta-band .btn:hover{background:var(--ink);color:#fff}
+
+  .site-foot{background:var(--ink);color:rgba(255,255,255,.75);padding:28px clamp(16px,4vw,48px);display:flex;justify-content:space-between;align-items:center;
+    gap:16px;flex-wrap:wrap;font-size:13px}
+  .site-foot nav{display:flex;gap:22px}
+  .site-foot a{color:#fff;font-weight:600;text-decoration:none;border-bottom:1px solid transparent}
+  .site-foot a:hover{border-color:#fff}
+
+  .crumb{max-width:1180px;margin:0 auto;padding:22px clamp(16px,4vw,48px) 0}
+  .crumb a{font-size:14px;font-weight:600;color:#111;text-decoration:none;padding:8px 14px;border-radius:999px;background:rgba(255,255,255,.75)}
+  .crumb a:hover{background:#fff}
+  .nextp{max-width:900px;margin:0 auto;padding:56px clamp(16px,4vw,48px) 72px}
+  .nextp a{display:flex;align-items:center;gap:20px;text-decoration:none;color:#111;background:#fff;border-radius:18px;padding:14px 26px 14px 14px;
+    box-shadow:0 10px 30px rgba(0,0,0,.08);transition:transform .25s}
+  .nextp a:hover{transform:translateY(-3px)}
+  .nextp img{width:140px;height:96px;object-fit:cover;border-radius:10px;flex-shrink:0}
+  .nextp small{display:block;font-size:13px;color:#777;font-weight:600}
+  .nextp b{font-size:22px;font-weight:800;letter-spacing:-.02em}
+  .nextp .arr{margin-left:auto;font-size:24px}
+
+  /* layout switch (preview only) */
+  .switch{position:fixed;right:16px;bottom:16px;z-index:60;display:none;align-items:center;gap:4px;padding:5px;border-radius:999px;
+    background:#111;color:#fff;box-shadow:0 8px 24px rgba(0,0,0,.25);font-size:13px}
+  body.reading .switch{display:none}
+  .switch em{font-style:normal;opacity:.6;padding:0 8px 0 10px}
+  .switch button{font:inherit;font-weight:600;color:#fff;background:none;border:0;border-radius:999px;padding:9px 14px;cursor:pointer}
+  .switch button[aria-pressed=true]{background:#fff;color:#111}
+
+  /* lightbox */
+  .lb{position:fixed;inset:0;z-index:80;background:rgba(15,10,12,.82);display:none;align-items:center;justify-content:center;padding:4vmin;cursor:zoom-out}
+  .lb.show{display:flex}
+  .lb img{max-width:100%;max-height:100%;border-radius:10px;box-shadow:0 20px 60px rgba(0,0,0,.5);background:#fff}
+  .zoomable{cursor:zoom-in}
+
+  /* Each case study keeps the 640px Figma artboard and scales it to the viewport */
+  .study{overflow-x:clip}
+  .panel{width:640px;margin:0 auto;zoom:var(--z,1);position:relative}
+  .canvas{width:640px;position:relative}
+  .stage{position:relative;width:640px}
+  .fc{width:640px;position:relative}
+
+  /* Option A: framed panel on a soft gradient */
+  body.framed #byhand{background:radial-gradient(ellipse at 15% 0%,#fbf3e8 0%,transparent 55%),linear-gradient(160deg,#efe1cf 0%,#e9dcef 55%,#dce9f5 100%)}
+  body.framed #moolah{background:radial-gradient(ellipse at 85% 0%,#fff3f8 0%,transparent 55%),linear-gradient(160deg,#ffd6e6 0%,#fde8f0 50%,#dcf3d0 100%)}
+  body.framed .panel{border-radius:28px;overflow:hidden;margin-top:28px}
+  body.framed #byhand .panel{background:#f8ecdc;box-shadow:0 30px 80px rgba(106,70,72,.22),0 2px 6px rgba(106,70,72,.1)}
+  body.framed #moolah .panel{background:#ffb9d3;box-shadow:0 30px 80px rgba(167,114,137,.35),0 2px 6px rgba(167,114,137,.15)}
+  body.framed .stage{overflow:hidden}
+  body.framed .bleed::after{display:none}
+
+  /* Option B: full width, edge elements run to the screen edge */
+  body.full .stage{overflow:visible}
+  body.full .panel{overflow:visible}
+  body.full .bh-foot{box-shadow:0 0 0 100vmax #6a4648;clip-path:inset(0 -100vmax)}
+  body.full .gm-foot{box-shadow:0 0 0 100vmax #5bbe33;clip-path:inset(0 -100vmax)}
+  .bleed::after{content:"";position:absolute;top:0;bottom:0;left:calc(100% - 1px);width:3000px;background:inherit;box-shadow:inherit;clip-path:inset(0 0 -12px 0)}
+  .abs{position:absolute}
+  .flow{display:flex;flex-direction:column;align-items:flex-start}
+  .card{background:#fff;border-radius:12px;padding:28px;display:flex;flex-direction:column;gap:14px;align-items:flex-start;width:520px}
+  .h2{font-weight:600;font-size:24px;line-height:normal;white-space:nowrap}
+  .h2l{font-weight:600;font-size:24px;line-height:1.4}
+  .bar{height:2px;width:464px;flex-shrink:0}
+  .lab{font-weight:600;font-size:12px;opacity:.8}
+  .t10{font-size:10px;line-height:1.4}
+  .t11{font-size:11px;line-height:1.4}
+  .sub{font-weight:600;font-size:12px;line-height:1.4;white-space:nowrap}
+  .col{display:flex;flex-direction:column;gap:6px;align-items:flex-start}
+  .row{display:flex;align-items:flex-start}
+  .shot{object-fit:cover;flex-shrink:0}
+
+  /* =================== BY HAND =================== */
+  #byhand{background:#f8ecdc;color:#6a4648}
+  #byhand .card{box-shadow:3px 4px 4px rgba(106,70,72,.5)}
+  #byhand .dshadow{box-shadow:none;filter:drop-shadow(3px 4px 2px rgba(106,70,72,.5))}
+  #byhand .bar{background:rgba(106,70,72,.5)}
+  #byhand .h2,#byhand .h2l{color:#6a4648}
+  #byhand .ink{color:#000}
+  .bh-title{left:189px;top:64px;width:409px;font-weight:600;font-size:80px;letter-spacing:-.4px;line-height:14px;color:#6a4648}
+  .bh-title span{display:block;height:14px}
+  .bh-title span+span{margin-top:56px}
+  .tag{font-weight:600;font-size:14px;line-height:14px;letter-spacing:-.07px;width:83px}
+  .crop{overflow:hidden}
+  .crop img{position:absolute;max-width:none}
+
+  .bh-about{left:59px;top:445px;height:213px;padding:23px 28px 28px;gap:12px}
+  .bh-meta-h{display:flex;gap:70px;color:#6a4648}
+  .bh-meta-h p{width:63px;height:19px}.bh-meta-h p:first-child{width:39px}
+  .bh-meta-v{display:flex;gap:21px;font-size:12px;color:#000;height:57px}
+  .bh-prob{left:203px;top:692px;width:376px;height:307px;padding:23px 28px 28px;gap:32px;
+    background:linear-gradient(to right,#f8ecdc 0%,#fff 35.577%)}
+  .bh-prob .lblbox{width:154px;display:flex;justify-content:flex-end}
+  .bh-prob .lblbox p{width:63px;height:19px}
+  .bh-prob .txt{position:absolute;right:27px;top:26px;width:152px;font-size:11px;line-height:15px;color:#000}
+
+  .bh-proc{left:58px;top:1031px;height:285px}
+  .pill{position:relative;width:69px;height:116px;flex-shrink:0}
+  .pill .base{position:absolute;inset:0;background:#bca5d1;border-radius:34.5px}
+  .pill .dot{position:absolute;left:6px;top:8px;width:56px;height:56px}
+  .pill .n{position:absolute;left:16px;top:21px;width:35px;text-align:center;font-family:Fredoka;font-weight:500;font-size:30px;line-height:26px;color:#efeae3;letter-spacing:-.15px}
+  .pill .l{position:absolute;left:1px;right:0;top:78px;text-align:center;font-weight:600;font-size:12px;line-height:16px;letter-spacing:.48px;color:#6a4648}
+  .proc-txt{display:flex;gap:44px;font-size:10px;line-height:14px;color:#000}
+  .proc-txt p{height:68px}
+
+  .bh-brand-h{left:66px;top:1356px}
+  .bh-swatches{left:51px;top:1635px;width:544px;display:flex;gap:8px}
+  .bh-swatches .sw{flex:1 0 0;display:flex;flex-direction:column;align-items:center;gap:6px;text-align:center}
+  .bh-swatches .sw b{font-weight:600;font-size:9px;color:#6a4648}
+  .bh-swatches .sw i{font-style:normal;font-size:8px;color:#000}
+  .type-card{background:#fff;border-radius:16px;box-shadow:3px 4px 4px rgba(0,0,0,.25);padding:20px;width:264px;display:flex;flex-direction:column;gap:6px;flex-shrink:0}
+
+  .bh-persona{height:400px}
+  .persona-row{position:relative;display:flex;gap:14px;height:196px;width:100%}
+  .persona-lbl{color:#6a4648;white-space:nowrap}
+  .persona-lbl p{line-height:1.322}
+  .persona-lbl .b{font-weight:700;line-height:1.292;font-size:14px;color:inherit}
+  .persona-txt{position:absolute;left:223px;width:241px;font-size:11px;color:#000}
+
+  .flowmap{position:relative;width:496.4px;height:363.8px}
+  .flowmap .n{position:absolute;height:22.1px;width:139.4px;border:.85px solid #6a4648;border-radius:11.05px;
+    display:flex;align-items:center;justify-content:center;font-size:9.35px;font-weight:500;color:#6a4648;white-space:nowrap}
+  .flowmap .n.fill{background:rgba(106,70,72,.25);font-weight:600}
+  .flowmap .n.dark{background:#6a4648;color:#f8ecdc;font-weight:600;border-width:1px}
+  .flowmap .n.sm{width:115.6px}
+
+  .bh-fig{border:1px solid #d6d6d6;position:relative}
+  .numhead{display:flex;gap:14px;align-items:flex-start;width:100%}
+  .num-sm{position:relative;width:30.16px;height:30.16px;flex-shrink:0}
+  .num-sm img{position:absolute;inset:0}
+  .num-sm span{position:absolute;left:0;top:1.35px;width:29.3px;text-align:center;font-family:Fredoka;font-weight:500;font-size:20px;line-height:26px;color:#efeae3}
+
+  .bh-foot{background:#6a4648}
+  .bh-foot .fc{height:159px;padding:48px 40px}
+  .bh-foot h3{font-weight:600;font-size:34px;line-height:40px;color:#f8ecdc}
+  .bh-foot .meta{position:absolute;left:50%;transform:translateX(-50%);top:117px;width:559px;display:flex;justify-content:space-between;
+    font-weight:600;font-size:12px;letter-spacing:.6px;color:#e8cfc0}
+
+  /* =================== GET MOOLAH =================== */
+  #moolah{background:#ffb9d3}
+  #moolah .card{box-shadow:3px 4px 4px rgba(167,114,137,.75)}
+  #moolah .dshadow{box-shadow:none;filter:drop-shadow(3px 4px 2px rgba(167,114,137,.75))}
+  #moolah .bar{background:#5bbe33}
+  .gm-about{left:62px;top:531px;width:581px;height:215px;padding:23px 28px 28px;gap:12px;border-radius:12px 0 0 12px}
+  .gm-meta-h{display:flex;gap:90px}
+  .gm-meta-h p{width:63px;height:19px}.gm-meta-h p:first-child{width:39px}
+  .gm-meta-v{display:flex;gap:41px;font-size:12px;height:57px}
+  .gm-prob{left:302px;top:778px;width:338px;height:342px;background:#fff;border-radius:100px 0 0 100px;box-shadow:-2px 4px 4px rgba(167,114,137,.75)}
+  .gm-circle{position:relative;width:78px;height:78px;flex-shrink:0}
+  .gm-circle img{position:absolute;left:4.75px;top:4.75px;width:68.5px;height:68.5px}
+  .gm-circle span{position:absolute;left:27.3px;top:17.5px;font-family:'Istok Web';font-weight:700;font-size:40px;line-height:1.2;color:#1e1e1e}
+  .gm-sw{display:flex;gap:10px}
+  .gm-sw .c{background:#fff;width:100.8px;border-radius:14px;overflow:hidden;padding-bottom:12px;display:flex;flex-direction:column;gap:8px;box-shadow:3px 4px 4px rgba(167,114,137,.75)}
+  .gm-sw .c div{height:56px}
+  .gm-sw .c p{padding:0 12px}
+  .gm-sw .c b{display:block;font-weight:700;font-size:11px;color:#1b1b1b}
+  .gm-sw .c i{display:block;font-style:normal;font-family:'Istok Web';font-size:10px;color:#6b6b6b;margin-top:2px}
+  .gm-type{background:#fff;border-radius:18px;box-shadow:3px 4px 4px rgba(167,114,137,.75);padding:20px;width:264px;display:flex;flex-direction:column;gap:6px;flex-shrink:0}
+  .pigcard{position:absolute;width:279px;height:140px;background:#fff;border-radius:16px;padding:16px;overflow:hidden;
+    display:flex;flex-direction:column;gap:10px;box-shadow:3px 4px 4px rgba(167,114,137,.75)}
+  .pigcard h4{font-weight:700;font-size:12px;letter-spacing:.24px}
+  .bub{position:relative;flex-shrink:0}
+  .bub img{position:absolute;inset:0;width:100%;height:100%}
+  .bub p{position:absolute;font-family:'Istok Web';font-weight:700;text-align:center;line-height:1.2;white-space:nowrap}
+  .gm-num{position:relative;width:37px;height:37px;flex-shrink:0}
+  .gm-num img{position:absolute;left:1.83px;top:1.83px;width:33.33px;height:33.33px}
+  .gm-num span{position:absolute;top:7px;left:0;width:37px;text-align:center;font-family:'Istok Web';font-weight:700;font-size:22px;line-height:1.2;color:#1e1e1e}
+  .shotb{border:1px solid #d6d6d6;border-radius:4px;object-fit:cover;flex-shrink:0}
+  .gm-foot{background:#5bbe33}
+  .gm-foot .fc{height:134px}
+  .gm-foot h3{position:absolute;left:42px;top:38px;font-weight:800;font-size:32px;line-height:36px;letter-spacing:-.32px;color:#fff}
+  .gm-foot .meta{position:absolute;left:50%;transform:translateX(-50%);top:94px;width:566px;display:flex;justify-content:space-between;
+    font-weight:600;font-size:12px;letter-spacing:.6px;color:#fafafa}
+
+  /* at a glance */
+  .cs .hero2 .glance{margin-top:clamp(36px,4vw,56px);display:grid;grid-template-columns:repeat(4,1fr);gap:0;position:relative;z-index:1}
+  .cs .glance > div{padding:0 26px}
+  .cs .glance > div:first-child{padding-left:0}
+  .cs .glance > div:last-child{padding-right:0}
+  .cs .glance > div + div{border-left:1.5px solid color-mix(in srgb,var(--chead) 15%,transparent)}
+  .cs .glance h4{color:var(--cacc);margin-bottom:8px}
+  .cs-gm .glance h4{color:#3d8f1d}
+  .cs .glance p{font-size:15px;line-height:1.6}
+  @media(max-width:980px){.cs .hero2 .glance{grid-template-columns:1fr 1fr;row-gap:22px}.cs .glance > div{padding:0 18px}.cs .glance > div:nth-child(odd){padding-left:0;border-left:0}.cs .glance > div:nth-child(even){padding-right:0}}
+  @media(max-width:600px){.cs .hero2 .glance{grid-template-columns:1fr}.cs .glance > div{padding:0!important;border-left:0!important}.cs .glance > div + div{border-top:1.5px solid color-mix(in srgb,var(--chead) 15%,transparent);padding-top:18px!important}}
+  .cs-bh .lesson h4{color:var(--cacc)!important}
+  /* section rail */
+  .cs .blk{scroll-margin-top:64px}
+  .cs-rail{position:fixed;left:18px;top:50%;transform:translateY(-50%);z-index:40;display:none;flex-direction:column;gap:6px}
+  @media(min-width:1240px){.study.show .cs-rail{display:flex}}
+  .cs-rail a{position:relative;display:grid;place-items:center;width:34px;height:34px;border-radius:50%;font:700 12px/1 var(--sans);color:var(--chead);text-decoration:none;background:color-mix(in srgb,#fff 70%,transparent);box-shadow:0 2px 8px -3px rgba(0,0,0,.25);transition:background .2s,color .2s,transform .2s}
+  .cs-rail a:hover{transform:scale(1.08)}
+  .cs-rail a.on{background:var(--chead);color:#fff}
+  .cs-gm .cs-rail a.on{background:#3d8f1d}
+  .cs-bh .cs-rail a.on{background:var(--cacc)}
+  .cs-rail a span{position:absolute;left:44px;top:50%;transform:translateY(-50%);white-space:nowrap;background:#fff;color:var(--chead);font-size:13px;padding:6px 12px;border-radius:999px;box-shadow:0 4px 14px -6px rgba(0,0,0,.35);opacity:0;pointer-events:none;transition:opacity .15s}
+  .cs-rail a:hover span,.cs-rail a:focus-visible span{opacity:1}
+
+  /* pig speech-bubble tail: point at mouth, stay in front of the pig */
+  @media (min-width:981px){.g-pig .chal .tail{left:-94px;width:126px;height:94px;top:50%;transform:translateY(calc(-50% + 42px))}}
+
+  /* competitive research lessons */
+  .cs .apps{display:flex;flex-wrap:wrap;gap:10px;margin:-4px 0 26px}
+  .cs .apps span{background:#fff;border:2.5px solid #1e1e1e;border-radius:999px;padding:6px 16px;font-family:'Istok Web',var(--sans);font-weight:700;font-size:14px}
+  .cs .lessons{display:grid;gap:18px}
+  .cs .lesson{display:grid;grid-template-columns:270px 1fr 1fr;gap:0;align-items:start}
+  .cs .lesson > div{padding:0 32px}
+  .cs .lesson > div:first-child{padding-left:0}
+  .cs .lesson > div:last-child{padding-right:0}
+  .cs .lesson > div + div{border-left:1.5px solid color-mix(in srgb,var(--chead) 15%,transparent)}
+  .cs .lesson .lt{display:flex;gap:14px;align-items:center}
+  .cs .lesson .lt .num.sm{margin:0;flex:none}
+  .cs .lesson h3{font-size:20px}
+  .cs .lesson h4{color:#3d8f1d}
+  .cs .lesson p{font-size:15.5px}
+  @media(max-width:980px){.cs .lesson{grid-template-columns:1fr;gap:16px}.cs .lesson > div{padding:0}.cs .lesson > div + div{border-left:0;border-top:1.5px solid color-mix(in srgb,var(--chead) 15%,transparent);padding-top:16px}}
+
+  /* =================== CASE STUDIES v2: web layout =================== */
+  .study.cs{background:var(--cbg)!important;color:var(--cink);font-family:var(--sans)}
+  .cs-bh{--cbg:#f8ecdc;--ctint:#f2e2cd;--cink:#4a3234;--chead:#6a4648;--cacc:#956eb9;--cacc2:#bca5d1;--cshadow:0 10px 30px -12px rgba(106,70,72,.35);--chf:'Fredoka',var(--sans)}
+  .cs-gm{--cbg:#ffd3e3;--ctint:#ffbfd6;--cink:#1b1b1b;--chead:#1b1b1b;--cacc:#5bbe33;--cacc2:#ffc835;--cshadow:0 10px 30px -12px rgba(167,114,137,.6);--chf:'Inter',var(--sans)}
+  .cs .wrap{max-width:1180px;margin:0 auto;padding:0 clamp(18px,4vw,48px)}
+  .cs .blk{padding:clamp(56px,7vw,96px) 0}
+  .cs .blk.tint{background:var(--ctint)}
+  .cs .hero2{padding-top:28px}
+  .cs .eyebrow{font-size:13px;font-weight:800;letter-spacing:.14em;text-transform:uppercase;color:var(--cacc)}
+  .cs-gm .eyebrow{color:#3d8f1d}
+  .cs h2{font-family:var(--chf);font-weight:600;font-size:clamp(30px,3.4vw,46px);line-height:1.08;color:var(--chead);margin-top:8px;letter-spacing:-.01em}
+  .cs-gm h2{font-weight:800;letter-spacing:-.025em}
+  .cs h3{font-family:var(--chf);font-weight:600;font-size:21px;line-height:1.25;color:var(--chead)}
+  .cs-gm h3{font-weight:800;font-size:19px}
+  .cs h4{font-size:13px;font-weight:800;letter-spacing:.08em;text-transform:uppercase;color:var(--chead);margin-bottom:8px}
+  .cs p{font-size:16px;line-height:1.65}
+  .cs .lede{font-size:18px;line-height:1.6;max-width:680px;margin-top:14px;opacity:.9}
+  .cs .lede.big{font-size:clamp(20px,1.8vw,24px);font-weight:600;opacity:1;color:var(--chead)}
+  .cs .shead{margin-bottom:36px}
+  .cs .cap{font-size:15px;line-height:1.6;max-width:720px;margin:22px auto 0;opacity:.85}
+  .cs .center{text-align:center}
+  .cs .c-card{background:#fff;border-radius:22px;padding:clamp(22px,2.4vw,34px);box-shadow:var(--cshadow)}
+  .cs .pc{position:relative;overflow:hidden;width:100%}
+  .cs .pc img{position:absolute;max-width:none}
+  .cs img.shot,.cs img.shotb{display:block;width:100%;height:auto;object-fit:cover}
+  .cs img.shotb{border:1px solid #d6d6d6;border-radius:10px;background:#fff}
+  .cs figure{margin:0}
+  .cs figcaption{font-size:15px;line-height:1.55;margin-top:12px}
+  .cs figcaption b{display:block;font-family:var(--chf);font-weight:600;font-size:16px;color:var(--chead);margin-bottom:4px}
+  .cs-gm figcaption b{font-weight:800}
+  .g-2{display:grid;grid-template-columns:1fr 1fr;gap:28px}
+  .g-3{display:grid;grid-template-columns:repeat(3,1fr);gap:28px}
+  .g-4{display:grid;grid-template-columns:repeat(4,1fr);gap:28px}
+  /* hero */
+  .g-hero{display:grid;grid-template-columns:1.05fr 1fr;gap:clamp(28px,4vw,64px);align-items:center}
+  .cs-title{font-family:'Fredoka',var(--sans);font-weight:600;font-size:clamp(72px,9vw,132px);line-height:.95;color:#6a4648;letter-spacing:-.02em;margin-top:10px}
+  .cs-logo img{display:block;width:min(100%,460px);height:auto;margin-top:14px}
+  .meta{display:grid;grid-template-columns:repeat(4,auto);gap:22px 34px;margin-top:34px;padding-top:24px;border-top:2px solid color-mix(in srgb,var(--chead) 30%,transparent);justify-content:start}
+  .cs-gm .meta{border-top-color:var(--cacc)}
+  .meta dt{font-size:12px;font-weight:800;letter-spacing:.1em;text-transform:uppercase;color:var(--cacc)}
+  .cs-gm .meta dt{color:#3d8f1d}
+  .meta dd{margin:6px 0 0;font-size:16px;line-height:1.4;font-weight:600}
+  .hero-img{max-width:560px;justify-self:end}
+  /* challenge */
+  .g-ps{display:grid;grid-template-columns:1fr 300px;gap:clamp(28px,5vw,80px);align-items:center}
+  .ps-txt{display:flex;flex-direction:column;gap:22px}
+  .ps-txt .shead{margin-bottom:8px}
+  .c-card.ps{display:grid;grid-template-columns:130px 1fr;gap:16px}
+  .ps-img{max-width:300px}
+  /* steps */
+  .steps{list-style:none;padding:0;margin:0;display:grid;grid-template-columns:repeat(4,1fr);gap:24px}
+  .steps li{background:#fff;border-radius:22px;padding:28px;box-shadow:var(--cshadow)}
+  .steps h3{margin:18px 0 6px}
+  .steps p{font-size:15px;line-height:1.55}
+  .num{display:inline-grid;place-items:center;width:56px;height:56px;border-radius:50%;font-family:var(--chf);font-weight:600;font-size:26px}
+  .num.lav{background:#bca5d1;color:#fff;box-shadow:inset 0 0 0 5px #efeae3}
+  .num.gold{background:#ffc835;color:#1e1e1e;border:3px solid #1e1e1e;font-family:'Istok Web';font-weight:700}
+  .num.sm{width:40px;height:40px;font-size:19px;background:var(--cacc2);color:var(--chead);margin-bottom:16px}
+  .cs-gm .num.sm{background:#ffc835;border:2.5px solid #1e1e1e;font-family:'Istok Web';font-weight:700}
+  /* persona */
+  .persona{display:grid;grid-template-columns:220px 1fr 1fr;gap:clamp(22px,3vw,44px);align-items:start}
+  .persona .who img{width:120px;height:120px;border-radius:50%;object-fit:cover;margin-bottom:14px}
+  .persona .who p{font-size:15px;opacity:.8}
+  /* flow */
+  .g-flow{display:grid;grid-template-columns:1fr auto;gap:56px;align-items:center}
+  .flowbox{background:#fff;border-radius:22px;padding:32px;box-shadow:var(--cshadow)}
+  .flowbox .flowmap{zoom:1.18}
+  /* brand */
+  .brand{align-items:stretch}
+  .brand .c-card p{font-size:16px}
+  .brand h3{margin-bottom:8px}
+  .icons-card{background:#abcdeb;border-radius:22px;display:grid;place-items:center;padding:28px;box-shadow:var(--cshadow)}
+  .icons-card .pc{border-radius:14px;max-width:440px}
+  .logo-card{display:grid;place-items:center}
+  .logo-card img{width:min(100%,320px);height:auto}
+  .palette{display:grid;grid-template-columns:repeat(8,1fr);gap:16px;margin-top:40px}
+  .palette.five{grid-template-columns:repeat(5,1fr)}
+  .palette .sw{background:#fff;border-radius:18px;padding:14px 14px 16px;box-shadow:var(--cshadow);text-align:center}
+  .palette .sw span{display:block;height:64px;border-radius:12px;margin-bottom:12px;box-shadow:inset 0 0 0 1px rgba(0,0,0,.08)}
+  .palette .sw b{display:block;font-size:14px;color:var(--chead)}
+  .palette .sw i{display:block;font-style:normal;font-size:12px;opacity:.7;margin-top:2px}
+  .types{margin-top:36px}
+  .type .aa{font-size:72px;line-height:1;color:var(--chead);margin-bottom:14px}
+  .type h4{margin-bottom:6px}
+  /* screens */
+  .wt{margin-bottom:28px}
+  .wt-head{display:grid;grid-template-columns:300px 1fr;gap:32px;align-items:baseline;margin-bottom:26px}
+  .screens{display:grid;gap:16px}
+  .screens.six{grid-template-columns:repeat(6,1fr)}
+  .screens.two{grid-template-columns:1fr 1fr;max-width:340px}
+  .screens.one{max-width:170px}
+  .screens .shot,.screens .shotc{border-radius:12px;filter:drop-shadow(0 6px 10px rgba(0,0,0,.12))}
+  .shotc{aspect-ratio:157/296}
+  .wt3 .c-card{display:flex;flex-direction:column;gap:12px}
+  .wt3 .screens{margin:0 auto 10px}
+  .wt3 p{font-size:15px;line-height:1.6}
+  .flowshots figure{background:#fff;border-radius:22px;padding:22px;box-shadow:var(--cshadow)}
+  .flowshots .shot{max-width:190px;margin:0 auto;border-radius:12px}
+  .g-eggs{display:grid;grid-template-columns:280px 1fr;gap:28px;align-items:start}
+  .g-eggs figure{background:#fff;border-radius:22px;padding:24px;box-shadow:var(--cshadow)}
+  .g-eggs .shot{border-radius:12px}
+  .eggs-r{display:grid;gap:28px}
+  .eggs-r .shot.wide{max-width:560px}
+  .eggs-r .nut{display:grid;grid-template-columns:150px 1fr;gap:24px;align-items:center}
+  .eggs-r .nut figcaption{margin-top:0}
+  /* reflection */
+  .refl{display:grid;grid-template-columns:repeat(3,1fr);gap:28px}
+  .refl h3{margin-bottom:10px}
+  .refl p{font-size:15px;line-height:1.65}
+  /* moolah specifics */
+  .g-pig{display:grid;grid-template-columns:240px 1fr;align-items:center}
+  .pig-hero{width:100%;height:auto;position:relative;z-index:1;margin-right:-30px}
+  .chal{background:#fff;border-radius:140px 28px 28px 140px;padding:40px 48px 40px 90px;display:grid;grid-template-columns:1fr 1fr;gap:40px;box-shadow:var(--cshadow)}
+  .chal h3{margin-bottom:8px}
+  .g-moolah{display:grid;grid-template-columns:1fr auto;gap:48px;align-items:center}
+  .pig-intro img{width:200px;height:auto;margin-bottom:18px}
+  .pigs{display:grid;grid-template-columns:repeat(2,279px);gap:18px}
+  .pigs .pigcard{position:relative;left:auto;top:auto}
+  .ba{display:grid;grid-template-columns:1fr 1fr .9fr;gap:28px;align-items:center;background:#fff;border-radius:22px;padding:26px;box-shadow:var(--cshadow);margin-bottom:24px}
+  .ba figcaption{margin-top:10px}
+  .ba > p{font-size:15px;line-height:1.65}
+  .g-steps{display:grid;grid-template-columns:repeat(auto-fit,minmax(300px,1fr));gap:28px}
+  .step h3{margin:18px 0 6px}
+  .step p{font-size:15px;line-height:1.6}
+  .rw{max-width:1000px}
+  .rw-h{margin:48px 0 20px}
+  .fixes p{font-size:15px}
+  .fixes b{font-weight:800}
+  .cs-foot{background:var(--chead);color:#fff;padding:56px 0}
+  .cs-gm .cs-foot{background:#5bbe33}
+  .cs-foot h3{font-size:clamp(30px,3.5vw,44px);color:#fff}
+  .cs-foot p .emoon{width:12px;height:12px;fill:currentColor;display:inline-block;vertical-align:-1px;margin:0 6px}
+  .cs-foot p{margin-top:8px;font-size:14px;font-weight:600;letter-spacing:.04em;opacity:.85}
+  .cs .nextp{padding-top:64px}
+  @media (max-width:980px){
+    .g-hero,.g-ps,.g-flow,.g-moolah,.g-eggs,.persona,.g-2,.g-3,.refl,.ba{grid-template-columns:1fr}
+    .hero-img{justify-self:center}
+    .ps-img{justify-self:center}
+    .steps,.g-4{grid-template-columns:1fr 1fr}
+    .palette{grid-template-columns:repeat(4,1fr)}
+    .palette.five{grid-template-columns:repeat(3,1fr)}
+    .screens.six{grid-template-columns:repeat(3,1fr)}
+    .wt-head{grid-template-columns:1fr;gap:8px}
+    .flowbox{overflow-x:auto}
+    .flowbox .flowmap{zoom:1}
+    .meta{grid-template-columns:1fr 1fr}
+    .g-pig{grid-template-columns:1fr}
+    .pig-hero{width:200px;margin:0 auto -30px}
+    .chal{border-radius:28px;grid-template-columns:1fr;padding:36px 28px}
+    .pigs{grid-template-columns:279px;justify-content:center}
+    .c-card.ps{grid-template-columns:1fr;gap:6px}
+  }
+  @media (max-width:560px){ .steps,.g-4{grid-template-columns:1fr} }
+
+  /* ---- v3 refinements ---- */
+  .cs{--pad:32px}
+  .cs .eyebrow{letter-spacing:0;font-size:14px;font-weight:700;display:flex;align-items:center;gap:8px;white-space:nowrap}
+  .cs .emoon{width:13px;height:13px;fill:currentColor;flex-shrink:0}
+  .meta dt{letter-spacing:0;font-size:13px;font-weight:700}
+  .cs h4{letter-spacing:0;font-size:14px;font-weight:700}
+  .meta{grid-template-columns:repeat(2,minmax(0,220px));gap:22px 40px;justify-content:start}
+  .cs .c-card,.steps li,.flowbox,.ba,.flowshots figure,.g-eggs figure{padding:var(--pad)}
+  .cs .blk{position:relative;overflow:hidden}
+  .cs .blk > .wrap{position:relative;z-index:1}
+  /* halftone decorations (pre-coloured images) */
+  .cs .dec{position:absolute;pointer-events:none;z-index:0;background-repeat:no-repeat;background-size:contain;background-position:center}
+  .moon-ht{width:280px;height:280px;right:3%;top:20px;opacity:.3}
+  .burst-ht{width:520px;height:520px;left:-210px;bottom:-270px;opacity:.28}
+  .cs-bh .moon-ht{background-image:url(assets/decor/halftone-moon-purple.svg)}
+  .cs-gm .moon-ht{background-image:url(assets/decor/halftone-moon-gold.svg);opacity:.45}
+  .cs-bh .burst-ht{background-image:url(assets/decor/halftone-burst-purple.svg)}
+  .cs-gm .burst-ht{background-image:url(assets/decor/halftone-burst-green.svg)}
+  .cs .blk.tint::before{content:"";position:absolute;width:560px;height:560px;right:-230px;top:-230px;opacity:.26;background:no-repeat center/contain}
+  .cs .blk.tint::after{content:"";position:absolute;width:640px;height:185px;left:0;bottom:0;opacity:.22;background:no-repeat left bottom/contain}
+  .cs-bh .blk.tint::before{background-image:url(assets/decor/halftone-burst-purple.svg)}
+  .cs-bh .blk.tint::after{background-image:url(assets/decor/halftone-band-purple.svg)}
+  .cs-gm .blk.tint::before{background-image:url(assets/decor/halftone-burst-gold.svg);opacity:.4}
+  .cs-gm .blk.tint::after{background-image:url(assets/decor/halftone-band-green.svg)}
+  /* gradients */
+  .cs-bh .hero2{background:radial-gradient(ellipse 55% 70% at 100% 10%,#e9dcf3 0%,transparent 70%),radial-gradient(ellipse 50% 60% at 0% 100%,#dce9f5 0%,transparent 70%)}
+  .cs-bh .blk.tint{background:linear-gradient(160deg,#f2e2cd 0%,#efe1ec 60%,#e3ecf5 100%)}
+  .cs-gm .hero2{background:radial-gradient(ellipse 50% 65% at 0% 0%,#fff1f7 0%,transparent 70%),radial-gradient(ellipse 45% 60% at 100% 40%,#d8f3cb 0%,transparent 70%),radial-gradient(ellipse 50% 50% at 55% 110%,#ffe7a3 0%,transparent 70%)}
+  .cs-gm .blk.tint{background:linear-gradient(160deg,#ffbfd6 0%,#ffd6e5 55%,#e2f6d8 100%)}
+  .cs-gm .blk:not(.tint):not(.hero2){background:radial-gradient(ellipse 60% 55% at 100% 0%,#fff0f6 0%,transparent 70%)}
+  /* hero sizes */
+  @media (min-width:981px){.g-hero{grid-template-columns:minmax(0,1fr) minmax(0,1.1fr)}}
+  .cs-bh .hero-img{max-width:620px}
+  .cs-gm .hero-img{max-width:700px;width:115%;justify-self:start}
+  @media (min-width:981px){.g-ps{grid-template-columns:minmax(0,1fr) 360px}}
+  .ps-img{max-width:360px}
+  @media (min-width:981px){.c-card.ps{grid-template-columns:110px 1fr;align-items:baseline}}
+  /* brand icons fill the blue card */
+  .icons-card{padding:24px}
+  .icons-card .pc{max-width:none;border-radius:16px}
+  /* walkthrough 3 x 2 */
+  .wt h3{margin-bottom:26px}
+  .wt-grid{display:grid;grid-template-columns:repeat(3,1fr);column-gap:32px;justify-items:center}
+  .wt-grid > .shot,.wt-grid > .shotc{width:min(100%,210px);border-radius:14px;filter:drop-shadow(0 6px 10px rgba(0,0,0,.12))}
+  .wt-mid{grid-column:1/-1;position:relative;width:100%;min-height:190px;padding:30px 0 70px}
+  .wt-mid p{max-width:520px;font-size:16px;line-height:1.65}
+  .wt-mid .wt-note{position:absolute;left:calc(50% - 60px);bottom:66px;font-size:13px;font-weight:700;color:var(--chead);background:#fff;padding:0 10px;z-index:1;max-width:none}
+  .wt-line{position:absolute;inset:0;width:100%;height:100%;fill:none;stroke:#a08485;stroke-width:2;vector-effect:non-scaling-stroke}
+  .wt-line path{vector-effect:non-scaling-stroke}
+  /* moolah challenge bubble */
+  @media (min-width:981px){.g-pig{grid-template-columns:260px minmax(0,1fr);gap:96px}}
+  .chal{position:relative;border-radius:56px;padding:44px 52px}
+  .chal .tail{position:absolute;left:-104px;top:50%;width:122px;height:100px;transform:translateY(-58%)}
+  .pig-hero{margin-right:0}
+  /* moolah the pig */
+  @media (min-width:981px){.pig-intro{display:grid;grid-template-columns:320px minmax(0,1fr);gap:56px;align-items:center;margin-bottom:48px}}
+  .pig-intro{display:grid;gap:20px;margin-bottom:40px}
+  .pig-intro img{width:320px;height:auto;margin:0}
+  .pigs{gap:20px}
+  .pig-intro p{font-size:18px;line-height:1.7;max-width:600px}
+  @media (min-width:981px){.pigs{grid-template-columns:repeat(3,auto);justify-content:space-between;gap:28px 0}}
+  .pigs .pigcard{zoom:1.22;box-shadow:0 8px 18px -8px rgba(167,114,137,.8)}
+  .cs .pigcard h4{text-transform:none;letter-spacing:.24px;font-size:12px;font-weight:700;margin:0;color:#1b1b1b}
+  .cs .bub p{line-height:1.2;margin:0}
+  @media (max-width:980px){
+    .g-pig{grid-template-columns:1fr;gap:0}
+    .chal .tail{display:none}
+    .pig-intro{grid-template-columns:1fr;gap:20px}
+    .pig-intro img{width:240px}
+    .pigs{grid-template-columns:auto;justify-content:center}
+    .cs-gm .hero-img{width:100%;justify-self:center}
+    .g-ps{grid-template-columns:1fr}
+    .wt-mid .wt-note{display:none}
+    .moon-ht{width:180px;height:180px}
+  }
+  @media (max-width:640px){
+    .wt-grid{column-gap:10px}
+    .wt-mid{min-height:0;padding-bottom:40px}
+    .meta{grid-template-columns:1fr 1fr;gap:18px 20px}
+  }
+
+  /* ---- v4 ---- */
+  .cs-bh .hero-img{max-width:700px}
+  .ps-img{max-width:410px}
+  @media (min-width:981px){.g-ps{grid-template-columns:minmax(0,1fr) 410px}}
+  .wt-grid > .shot{width:min(100%,236px)}
+  .wt-mid{min-height:210px}
+  .wt-l1,.wt-l2{position:absolute;border:0 solid #a08485;pointer-events:none}
+  .wt-l1{left:calc((100% - 64px)/6 + 28px);right:calc((100% - 64px)/6);top:0;height:calc(100% - 34px);border-right-width:2px;border-bottom-width:2px;border-bottom-right-radius:28px}
+  .wt-l2{left:calc((100% - 64px)/6);right:calc((100% - 64px)/6 + 28px);bottom:0;height:36px;border-left-width:2px;border-top-width:2px;border-top-left-radius:28px}
+  .wt-mid p{position:relative;z-index:1;max-width:calc(66% - 40px)}
+  .chal{box-shadow:none}
+  .g-pig > .chal{filter:drop-shadow(0 12px 18px rgba(167,114,137,.45))}
+  .chal .tail{left:-118px;width:150px;height:94px;transform:translateY(-50%);top:50%}
+  .persona{grid-template-columns:200px 1fr 1fr;gap:0}
+  .persona > div{padding:0 36px}
+  .persona > div + div{border-left:1.5px solid color-mix(in srgb,var(--chead) 18%,transparent)}
+  .persona .who{padding-left:0;text-align:center}
+  .persona .who img{margin:0 auto 14px;display:block}
+  .persona .who h3{font-size:19px}
+  .persona h4{margin-bottom:10px}
+  .persona > div:last-child{padding-right:0}
+  @media (min-width:981px){.pig-intro{gap:110px;grid-template-columns:300px minmax(0,1fr)}}
+  .pig-intro img{width:300px}
+  .cs .bub p{left:15.2%!important;right:0!important;top:0!important;bottom:0!important;width:auto!important;
+    display:flex;align-items:center;justify-content:center;text-align:center;white-space:nowrap}
+  @media (max-width:980px){
+    .persona{gap:22px}
+    .persona > div{padding:0}
+    .persona > div + div{border-left:0;border-top:1.5px solid color-mix(in srgb,var(--chead) 18%,transparent);padding-top:20px}
+    .wt-mid p{max-width:none}
+    .wt-l1,.wt-l2{display:none}
+    .wt-mid{min-height:0;padding:24px 0}
+  }
+
+  /* about page halftone stars */
+  .about{position:relative}
+  .about > *:not(.astar){position:relative;z-index:1}
+  .astar{position:absolute;z-index:0;color:var(--peri);opacity:.42;pointer-events:none;animation:twinkle 7s ease-in-out infinite}
+  .astar.a1{width:150px;right:2%;top:30px}
+  .astar.a2{width:60px;right:30%;top:70px;color:#e58fb2;animation-delay:-2s}
+  .astar.a3{width:110px;left:-30px;top:52%;animation-delay:-4s}
+  .astar.a4{width:48px;right:2%;top:58%;color:#e58fb2;animation-delay:-5.5s}
+  .astar.a5{width:84px;left:22%;bottom:60px;animation-delay:-3s}
+  @media(max-width:700px){.astar.a1{width:90px}.astar.a3,.astar.a5{display:none}}
+  @media (prefers-reduced-motion:reduce){.astar{animation:none}}
+
+  /* contact form */
+  .cgrid{display:grid;grid-template-columns:1fr minmax(0,520px);gap:clamp(32px,6vw,96px);align-items:end}
+  .cform{background:rgba(255,255,255,.82);backdrop-filter:blur(6px);border-radius:24px;padding:clamp(22px,3vw,34px);box-shadow:0 18px 40px -22px rgba(31,29,69,.45);display:grid;gap:14px}
+  .cform h2{font-family:var(--head);font-size:24px;font-weight:700;color:var(--ink);margin-bottom:2px}
+  .cform .row2{display:grid;grid-template-columns:1fr 1fr;gap:14px}
+  .cform label{display:grid;gap:6px;font-size:12px;font-weight:700;letter-spacing:.1em;text-transform:uppercase;color:var(--peri-d)}
+  .cform input,.cform textarea{font:500 16px/1.5 var(--sans);color:var(--ink);letter-spacing:0;text-transform:none;background:#fff;border:1.5px solid rgba(31,29,69,.18);border-radius:12px;padding:11px 14px;resize:vertical;outline:none;transition:border-color .15s,box-shadow .15s}
+  .cform input:focus,.cform textarea:focus{border-color:var(--peri-d);box-shadow:0 0 0 3px rgba(143,141,242,.3)}
+  .cform .btn{justify-self:start;border:0;cursor:pointer}
+  .cform .err{color:#c0264b;font-size:14px;font-weight:600;min-height:0}
+  .cform .err:empty{display:none}
+  .cform .fine{font-size:13px;color:var(--muted)}
+  @media(max-width:860px){.cgrid{grid-template-columns:1fr;align-items:start}.cform .row2{grid-template-columns:1fr}}
+  /* back to top */
+  .totop{position:fixed;right:22px;bottom:22px;z-index:60;width:48px;height:48px;border-radius:50%;border:0;cursor:pointer;display:grid;place-items:center;background:var(--peri-d);color:#fff;box-shadow:0 10px 24px -10px rgba(31,29,69,.6);opacity:0;transform:translateY(12px);pointer-events:none;transition:opacity .25s,transform .25s,background .2s}
+  .totop.on{opacity:1;transform:none;pointer-events:auto}
+  .totop:hover{background:var(--ink)}
+  .totop svg{width:22px;height:22px}
+</style>
+</head>
+<body>
+
+<header class="site-nav">
+  <a class="me" href="#home">Paloma Moon<svg class="moon" viewBox="0 0 24 24" aria-hidden="true"><path d="M20.6 14.6A8.6 8.6 0 0 1 9.4 3.4a8.6 8.6 0 1 0 11.2 11.2z"/></svg><span class="role">Graphic Designer &amp; Artist</span></a>
+  <nav aria-label="Site">
+    <a href="#work" data-nav="work">works</a>
+    <a href="#about" data-nav="about">about</a>
+    <a href="#contact" data-nav="contact">contact</a>
+    <a class="ig" href="https://www.instagram.com/pa.lom.a_moon/" target="_blank" rel="noopener" aria-label="Instagram">
+      <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><rect x="3" y="3" width="18" height="18" rx="5"/><circle cx="12" cy="12" r="4.2"/><circle cx="17.4" cy="6.6" r="1" fill="currentColor" stroke="none"/></svg>
+    </a>
+  </nav>
+</header>
+
+<!-- ======================================================= -->
+<!--                        HOME                             -->
+<!-- ======================================================= -->
+<div id="home" class="view">
+  <section class="hero grainy" aria-label="Introduction">
+    <p class="hand hi">Hello! My name is...</p>
+    <img class="ht" src="assets/me/paloma-halftone.svg" alt="" aria-hidden="true">
+    <svg class="hstar s1" viewBox="0 0 100 100" aria-hidden="true"><defs><pattern id="hd1" width="7" height="7" patternUnits="userSpaceOnUse"><circle cx="3.5" cy="3.5" r="1.9" fill="currentColor"/></pattern></defs><path fill="url(#hd1)" d="M50 0C53 30 70 47 100 50C70 53 53 70 50 100C47 70 30 53 0 50C30 47 47 30 50 0Z"/></svg>
+    <svg class="hstar s2" viewBox="0 0 100 100" aria-hidden="true"><defs><pattern id="hd2" width="7" height="7" patternUnits="userSpaceOnUse"><circle cx="3.5" cy="3.5" r="1.9" fill="currentColor"/></pattern></defs><path fill="url(#hd2)" d="M50 0C53 30 70 47 100 50C70 53 53 70 50 100C47 70 30 53 0 50C30 47 47 30 50 0Z"/></svg>
+    <svg class="hstar s3" viewBox="0 0 100 100" aria-hidden="true"><defs><pattern id="hd3" width="7" height="7" patternUnits="userSpaceOnUse"><circle cx="3.5" cy="3.5" r="1.9" fill="currentColor"/></pattern></defs><path fill="url(#hd3)" d="M50 0C53 30 70 47 100 50C70 53 53 70 50 100C47 70 30 53 0 50C30 47 47 30 50 0Z"/></svg>
+    <svg class="hstar s4" viewBox="0 0 100 100" aria-hidden="true"><defs><pattern id="hd4" width="7" height="7" patternUnits="userSpaceOnUse"><circle cx="3.5" cy="3.5" r="1.9" fill="currentColor"/></pattern></defs><path fill="url(#hd4)" d="M50 0C53 30 70 47 100 50C70 53 53 70 50 100C47 70 30 53 0 50C30 47 47 30 50 0Z"/></svg>
+    <h1 class="word w1" aria-label="Paloma Moon"><svg class="tsvg" aria-hidden="true" focusable="false" viewBox="3.3 -143.6 836.9 147.4"><path fill="currentColor" d="M64.0 0.0C65.6 0.0 67.4 -1.4 67.8 -3.2C68.6 -6.2 61.6 -8.8 63.6 -15.8L70.0 -39.8L81.8 -39.8C117.0 -39.6 144.4 -61.4 151.2 -87.4C158.0 -112.8 142.0 -129.0 107.6 -129.0L42.2 -129.0C40.6 -129.0 38.8 -127.6 38.4 -126.0C37.6 -123.2 44.4 -120.2 42.4 -113.2L16.4 -15.8C14.4 -8.8 6.2 -6.2 5.4 -3.2C5.0 -1.4 6.0 0.0 7.6 0.0ZM104.2 -88.0C98.8 -68.0 91.8 -58.6 80.6 -58.6C74.6 -58.6 76.8 -58.2 75.4 -59.6L89.0 -110.6L94.6 -110.6C106.0 -110.6 108.2 -102.8 104.2 -88.0ZM253.4 -36.2L261.8 -68.6C263.2 -74.0 264.6 -77.8 266.0 -83.0C266.6 -85.6 267.6 -90.2 264.0 -90.2C258.6 -90.2 246.6 -83.2 225.0 -79.0C222.2 -88.6 215.0 -93.6 203.6 -93.6C181.2 -93.6 154.8 -78.2 146.4 -46.2C137.4 -12.8 155.6 1.8 178.4 1.8C197.4 1.8 212.4 -12.8 221.2 -39.8C222.2 -40.4 223.0 -40.2 223.2 -39.4C223.4 -37.4 218.0 -24.8 212.0 -16.4C215.2 -5.8 223.8 1.6 237.4 1.6C259.4 1.6 271.6 -18.4 275.4 -28.8C276.4 -31.6 275.2 -33.0 273.4 -33.0C272.0 -33.0 270.0 -31.8 269.0 -29.6C265.8 -22.6 261.6 -19.2 257.4 -19.2C251.0 -19.2 251.0 -27.2 253.4 -36.2ZM189.6 -45.4C194.0 -62.2 201.6 -72.6 208.8 -72.6C216.2 -72.6 218.6 -63.0 214.2 -46.8C209.8 -30.0 201.6 -19.2 194.2 -19.2C187.0 -19.2 185.2 -29.2 189.6 -45.4ZM331.2 -35.0C334.0 -44.8 357.2 -127.8 359.0 -134.4C359.6 -137.0 360.2 -141.6 357.0 -141.6C351.4 -141.6 331.4 -134.2 309.0 -130.0C307.0 -129.6 305.4 -128.8 305.0 -127.2C304.0 -123.6 311.0 -121.6 309.0 -114.0L290.0 -41.0C281.4 -8.2 304.2 1.6 322.6 1.6C343.6 1.6 351.6 -16.0 355.4 -26.4C356.2 -29.0 355.0 -30.4 353.4 -30.4C351.6 -30.4 349.4 -29.0 348.6 -26.4C346.2 -20.0 342.8 -9.2 334.2 -9.2C325.4 -9.2 327.4 -21.2 331.2 -35.0ZM410.6 1.8C443.2 1.8 474.0 -16.8 481.8 -46.0C489.8 -76.0 470.0 -93.6 436.0 -93.6C402.6 -93.6 373.8 -75.8 365.8 -46.0C358.0 -17.2 378.6 1.8 410.6 1.8ZM421.4 -18.0C410.0 -18.0 405.8 -38.4 411.4 -59.4C413.8 -68.6 419.2 -73.8 425.4 -73.8C436.6 -73.8 441.0 -53.4 435.4 -32.4C432.8 -23.2 427.4 -18.0 421.4 -18.0ZM546.2 -69.6C547.8 -75.0 549.6 -79.8 551.0 -85.0C551.6 -87.6 552.6 -92.2 548.8 -92.2C543.4 -92.2 538.8 -82.8 504.6 -82.0C501.4 -81.8 500.0 -79.2 499.6 -77.8C498.6 -74.0 506.4 -75.0 503.6 -64.4L490.4 -15.8C488.4 -8.2 480.6 -6.6 479.6 -3.2C479.2 -1.4 480.2 0.0 482.0 0.0L534.0 0.0C535.6 0.0 537.6 -1.4 538.0 -3.2C538.8 -6.6 533.4 -8.4 533.8 -15.8L533.8 -16.2C539.2 -35.8 558.4 -63.0 566.2 -63.0C570.8 -63.0 571.2 -57.2 568.8 -47.4L560.4 -16.2C558.4 -8.4 549.2 -6.6 548.2 -3.2C547.8 -1.4 548.8 0.0 550.6 0.0L602.6 0.0C604.4 0.0 606.2 -1.4 606.6 -3.2C607.8 -7.8 603.4 -8.6 603.0 -15.4C607.8 -35.2 627.8 -63.0 635.8 -63.0C640.6 -63.0 641.4 -57.4 637.6 -47.6L633.0 -35.8C624.4 -14.0 631.2 1.6 651.6 1.6C684.6 1.6 695.8 -20.6 699.6 -31.0C700.6 -33.6 699.4 -34.8 697.6 -34.8C695.8 -34.8 693.6 -33.6 692.8 -31.0C690.4 -24.6 685.4 -19.2 679.8 -19.2C675.6 -19.2 671.2 -23.4 676.4 -38.6L683.0 -58.8C692.2 -86.2 673.4 -93.6 661.0 -93.6C635.2 -93.6 617.4 -61.2 608.4 -39.4L613.6 -58.8C622.0 -86.2 603.8 -93.6 591.4 -93.6C565.4 -93.6 548.0 -61.0 539.0 -39.2C538.0 -37.2 537.4 -37.4 536.8 -37.8ZM815.8 -36.2L824.2 -68.6C825.6 -74.0 827.0 -77.8 828.4 -83.0C829.0 -85.6 830.0 -90.2 826.4 -90.2C821.0 -90.2 809.0 -83.2 787.4 -79.0C784.6 -88.6 777.4 -93.6 766.0 -93.6C743.6 -93.6 717.2 -78.2 708.8 -46.2C699.8 -12.8 718.0 1.8 740.8 1.8C759.8 1.8 774.8 -12.8 783.6 -39.8C784.6 -40.4 785.4 -40.2 785.6 -39.4C785.8 -37.4 780.4 -24.8 774.4 -16.4C777.6 -5.8 786.2 1.6 799.8 1.6C821.8 1.6 834.0 -18.4 837.8 -28.8C838.8 -31.6 837.6 -33.0 835.8 -33.0C834.4 -33.0 832.4 -31.8 831.4 -29.6C828.2 -22.6 824.0 -19.2 819.8 -19.2C813.4 -19.2 813.4 -27.2 815.8 -36.2ZM752.0 -45.4C756.4 -62.2 764.0 -72.6 771.2 -72.6C778.6 -72.6 781.0 -63.0 776.6 -46.8C772.2 -30.0 764.0 -19.2 756.6 -19.2C749.4 -19.2 747.6 -29.2 752.0 -45.4Z"/></svg></h1>
+    <img class="me" src="assets/me/paloma-portrait.png" alt="Paloma smiling in a white lace top with a canvas bag strap on her shoulder">
+    <p class="word w2" aria-hidden="true"><svg class="tsvg" aria-hidden="true" focusable="false" viewBox="2.1 -131.0 588.1 134.8"><path fill="currentColor" d="M101.2 -129.0L52.6 -129.0C51.0 -129.0 49.2 -127.6 48.8 -126.0C48.0 -123.2 55.4 -120.2 52.8 -113.2L16.0 -15.6C13.4 -8.8 5.0 -6.2 4.2 -3.0C3.8 -1.4 4.8 0.0 6.4 0.0L42.4 0.0C44.0 0.0 45.8 -1.4 46.2 -3.0C47.0 -6.0 33.0 -11.4 49.4 -56.0L60.0 -83.8L73.4 -7.0C74.4 -0.4 78.2 1.6 81.0 1.6C83.2 1.6 85.6 0.4 86.8 -1.6L141.2 -80.2L137.4 -49.0C133.4 -18.4 108.8 -6.2 108.0 -3.0C107.6 -1.4 108.6 0.0 110.2 0.0L182.4 0.0C184.0 0.0 185.8 -1.4 186.2 -3.0C187.0 -6.0 180.0 -8.8 180.8 -15.6L192.4 -106.4C194.0 -119.4 203.4 -123.0 204.2 -126.0C204.6 -127.6 203.6 -129.0 202.0 -129.0L159.2 -129.0C157.0 -129.0 154.6 -127.8 153.2 -125.6L115.0 -71.6L105.4 -125.6C105.0 -127.8 103.6 -129.0 101.2 -129.0ZM240.6 1.8C273.2 1.8 304.0 -16.8 311.8 -46.0C319.8 -76.0 300.0 -93.6 266.0 -93.6C232.6 -93.6 203.8 -75.8 195.8 -46.0C188.0 -17.2 208.6 1.8 240.6 1.8ZM251.4 -18.0C240.0 -18.0 235.8 -38.4 241.4 -59.4C243.8 -68.6 249.2 -73.8 255.4 -73.8C266.6 -73.8 271.0 -53.4 265.4 -32.4C262.8 -23.2 257.4 -18.0 251.4 -18.0ZM367.4 1.8C400.0 1.8 430.8 -16.8 438.6 -46.0C446.6 -76.0 426.8 -93.6 392.8 -93.6C359.4 -93.6 330.6 -75.8 322.6 -46.0C314.8 -17.2 335.4 1.8 367.4 1.8ZM378.2 -18.0C366.8 -18.0 362.6 -38.4 368.2 -59.4C370.6 -68.6 376.0 -73.8 382.2 -73.8C393.4 -73.8 397.8 -53.4 392.2 -32.4C389.6 -23.2 384.2 -18.0 378.2 -18.0ZM564.6 -38.6L571.2 -58.8C580.4 -86.2 561.8 -93.6 549.4 -93.6C523.2 -93.6 504.8 -60.6 495.8 -39.0C494.8 -37.0 494.2 -37.2 493.4 -37.8L503.0 -69.6C504.6 -75.0 506.4 -79.8 507.8 -85.0C508.4 -87.6 509.4 -92.2 505.6 -92.2C500.2 -92.2 495.8 -82.8 461.4 -82.0C458.2 -81.8 456.8 -79.2 456.4 -77.8C455.4 -74.0 463.2 -75.0 460.4 -64.4L447.4 -15.8C445.2 -8.2 437.4 -6.6 436.4 -3.2C436.0 -1.4 437.0 0.0 438.8 0.0L490.8 0.0C492.4 0.0 494.4 -1.4 494.8 -3.2C495.6 -6.6 490.2 -8.4 490.6 -15.8L490.6 -16.4C496.0 -36.2 516.2 -63.0 524.0 -63.0C528.8 -63.0 529.6 -57.4 525.8 -47.6L521.2 -35.8C512.8 -14.0 519.6 1.6 539.8 1.6C572.8 1.6 584.0 -20.6 587.8 -31.0C588.8 -33.6 587.6 -34.8 585.8 -34.8C584.0 -34.8 581.8 -33.6 581.0 -31.0C578.6 -24.6 573.8 -19.2 568.0 -19.2C563.8 -19.2 559.6 -23.4 564.6 -38.6Z"/></svg></p>
+    <p class="hand guide">scroll down to learn more ↓</p>
+    <span class="htag l">Graphic Designer &amp; Artist</span>
+    <span class="htag r">Based in Nevada</span>
+  </section>
+
+  <section class="intro">
+    <p>I find inspiration in <em>unexpected combinations</em> and the world around me, exploring how typography, imagery, and composition can tell a story.</p>
+    <p class="hand">take a look :)</p>
+  </section>
+
+  <section class="sec">
+    <div class="sec-head"><h2>Works</h2><a href="#work">See all works →</a></div>
+    <div class="grid">
+      <a class="proj" href="#byhand">
+        <div class="pic" style="background:#f8ecdc"><img src="assets/byhand/hero.png" alt="by hand. app on two phones" style="object-position:58% 45%"></div>
+        <div class="info"><div class="kind"><span>Mobile App</span><span>UX/UI</span></div><h3>by hand.</h3><p>Learn the skills of cooking without a recipe.</p><span class="go">View case study →</span></div>
+      </a>
+      <a class="proj" href="#moolah">
+        <div class="pic" style="background:#ffb9d3"><img src="assets/moolah/laptop.png" alt="Get Moolah on a laptop" style="object-position:50% 40%"></div>
+        <div class="info"><div class="kind"><span>Website</span><span>UX/UI</span></div><h3>Get Moolah</h3><p>Learn to save &amp; budget while earning.</p><span class="go">View case study →</span></div>
+      </a>
+      <div class="proj soon" aria-label="Typeface design case study, coming soon">
+        <div class="pic ph"><span><svg class="moon" viewBox="0 0 24 24" aria-hidden="true"><path d="M20.6 14.6A8.6 8.6 0 0 1 9.4 3.4a8.6 8.6 0 1 0 11.2 11.2z"/></svg>Coming soon</span></div>
+        <div class="info"><div class="kind"><span>Type Design</span><span>Coming soon</span></div><h3>Basque-inspired typeface</h3><p>A typeface design case study, coming soon.</p></div>
+      </div>
+    </div>
+  </section>
+
+  <section class="cta-band grainy">
+    <h2><span class="sr">Let's work together</span><svg class="tsvg" aria-hidden="true" focusable="false" viewBox="1.5 -145.0 2030.2 195.0"><path fill="currentColor" d="M98.8 -126.0C99.2 -127.6 98.2 -129.0 96.6 -129.0L40.4 -129.0C38.8 -129.0 37.0 -127.6 36.6 -126.0C35.8 -123.2 42.6 -120.2 40.6 -113.2L14.6 -16.0C12.6 -8.8 4.4 -6.0 3.6 -3.2C3.2 -1.4 4.2 0.0 5.8 0.0L99.6 0.0C104.0 0.0 104.8 -1.6 106.4 -4.8C112.6 -18.4 121.2 -32.6 122.4 -37.0C123.2 -39.6 121.0 -41.2 118.6 -41.0C108.4 -39.0 96.6 -18.4 74.6 -18.6L65.2 -18.8C62.4 -18.8 63.2 -21.6 64.2 -24.8L87.8 -113.2C89.8 -120.2 98.0 -123.2 98.8 -126.0ZM177.6 -28.2L184.4 -31.2C193.0 -35.4 220.8 -45.2 226.4 -66.0C229.0 -76.0 226.8 -93.6 195.6 -93.6C161.2 -93.6 136.4 -72.0 129.4 -46.0C121.4 -15.8 142.6 1.6 171.8 1.6C210.6 1.6 229.0 -28.6 230.0 -32.6C230.4 -34.0 229.6 -35.4 228.2 -35.4C227.4 -35.4 226.6 -35.0 225.4 -33.8C219.0 -26.0 207.0 -21.2 195.6 -21.2C187.6 -21.2 181.4 -23.4 177.6 -28.2ZM195.4 -74.0C203.0 -74.0 204.0 -65.2 198.8 -58.6C191.2 -48.8 183.0 -43.6 173.8 -38.6C173.4 -42.8 173.8 -48.0 175.6 -54.0C178.0 -63.0 187.0 -74.0 195.4 -74.0ZM273.2 1.6C294.2 1.6 309.0 -12.6 312.8 -27.0C313.4 -29.0 312.8 -31.2 310.6 -31.2C308.4 -31.2 306.6 -27.6 303.8 -23.8C301.2 -19.6 297.6 -16.6 292.6 -16.6C288.0 -16.6 288.0 -21.4 289.2 -26.0L304.4 -82.8C305.6 -82.6 309.8 -82.6 311.4 -82.4C317.2 -82.2 321.8 -83.4 323.6 -89.8C325.0 -95.0 322.4 -93.4 318.8 -93.4C314.4 -93.4 305.6 -93.4 306.6 -98.2C308.2 -104.6 309.0 -107.8 312.6 -121.0C314.4 -127.8 313.6 -129.0 308.8 -129.0C306.2 -129.0 305.4 -126.4 305.0 -124.6C298.8 -103.6 266.8 -94.6 251.0 -92.2C246.4 -91.4 245.8 -89.6 244.8 -85.6C243.2 -80.2 247.8 -82.4 251.4 -82.2C257.6 -82.2 260.4 -80.8 259.2 -76.6L248.4 -36.0C241.8 -11.8 252.8 1.6 273.2 1.6ZM365.0 -143.0C356.8 -143.0 348.0 -136.0 345.8 -127.8C344.0 -121.0 347.4 -114.8 353.8 -113.4C351.4 -105.0 344.4 -105.6 343.6 -102.6C343.0 -100.6 344.6 -99.6 347.4 -99.6C357.8 -99.6 372.0 -113.2 375.4 -126.0C378.0 -135.8 373.6 -143.0 365.0 -143.0ZM414.0 -19.2C412.8 -15.0 408.4 -12.4 401.8 -12.4C396.0 -12.4 392.6 -14.6 393.4 -18.0C394.2 -21.2 398.6 -22.0 399.4 -24.6C400.4 -28.0 393.4 -32.2 382.8 -32.0C373.4 -31.8 365.2 -27.8 363.2 -20.0C360.0 -7.2 374.0 1.6 397.8 1.6C414.8 1.6 446.6 -5.0 453.4 -30.4C462.4 -64.0 407.8 -54.0 412.6 -72.4C414.0 -77.0 418.4 -79.8 425.0 -79.8C430.6 -79.8 433.0 -77.8 432.0 -74.4C431.2 -71.4 426.4 -70.8 425.6 -68.0C425.0 -66.2 427.2 -64.8 430.8 -64.2C437.8 -63.0 454.4 -64.8 457.0 -74.2C460.2 -86.0 447.0 -93.6 426.6 -93.6C405.0 -93.6 380.0 -86.6 374.4 -66.2C365.8 -34.0 418.8 -37.2 414.0 -19.2ZM700.6 -77.4C701.4 -89.6 694.6 -96.8 684.2 -96.8C680.4 -96.8 676.0 -95.8 671.4 -93.8C667.6 -92.2 659.0 -85.2 660.4 -84.6C673.2 -78.8 680.2 -61.4 669.0 -39.8C662.8 -28.2 652.0 -19.6 641.8 -19.6C632.6 -19.6 628.0 -25.6 626.4 -33.2C637.8 -42.4 647.2 -51.8 652.8 -65.6C657.4 -77.0 651.4 -85.0 641.0 -85.0C619.4 -85.0 602.6 -63.2 597.6 -44.0C595.4 -35.8 595.0 -28.2 596.6 -21.8C594.4 -20.6 592.2 -19.4 590.0 -19.4C584.8 -19.4 580.6 -26.0 584.2 -39.8C588.0 -54.0 599.6 -73.0 613.6 -87.4C615.6 -89.6 616.0 -94.8 612.4 -95.0C610.4 -95.2 609.2 -93.8 606.2 -92.6C604.2 -91.6 602.0 -91.4 599.8 -91.4C589.6 -91.4 577.0 -99.0 565.6 -100.0C556.8 -100.8 547.8 -93.8 544.2 -84.8C541.0 -76.4 541.0 -69.8 544.0 -63.6C544.6 -62.6 545.4 -62.2 546.0 -62.2C547.6 -62.2 549.2 -63.8 549.4 -65.2C550.0 -71.2 553.2 -73.0 558.0 -73.0C564.2 -73.0 572.8 -70.2 581.6 -70.2C585.0 -70.2 588.4 -70.6 591.6 -71.8C593.0 -72.2 592.8 -70.6 591.6 -70.0C573.8 -62.6 544.8 -48.2 538.6 -25.6C533.4 -6.2 550.4 0.0 563.2 0.0C575.6 0.0 587.8 -5.8 599.6 -13.8C604.4 -5.2 613.6 0.0 627.0 0.0C662.4 0.0 699.4 -43.6 700.6 -77.4ZM625.8 -43.4C626.2 -50.6 630.4 -70.8 638.4 -71.4C642.6 -71.6 640.8 -65.4 638.6 -61.0C635.6 -55.0 631.4 -49.4 625.8 -43.4ZM744.8 1.8C777.4 1.8 808.2 -16.8 816.0 -46.0C824.0 -76.0 804.2 -93.6 770.2 -93.6C736.8 -93.6 708.0 -75.8 700.0 -46.0C692.2 -17.2 712.8 1.8 744.8 1.8ZM755.6 -18.0C744.2 -18.0 740.0 -38.4 745.6 -59.4C748.0 -68.6 753.4 -73.8 759.6 -73.8C770.8 -73.8 775.2 -53.4 769.6 -32.4C767.0 -23.2 761.6 -18.0 755.6 -18.0ZM900.2 -56.8C909.8 -56.8 923.2 -68.2 926.8 -81.6C928.8 -89.0 922.2 -93.6 913.4 -93.6C902.6 -93.6 888.6 -80.2 880.8 -70.2C882.0 -74.6 884.4 -81.8 885.4 -85.4C885.8 -87.4 886.8 -92.0 883.2 -92.0C877.6 -92.0 858.4 -84.8 836.0 -80.4C834.0 -80.0 832.4 -79.4 832.0 -77.8C831.0 -74.2 838.0 -72.2 836.0 -64.6L823.0 -16.0C820.8 -8.4 813.0 -6.6 812.0 -3.2C811.6 -1.6 812.6 0.0 814.4 0.0L866.2 0.0C868.0 0.0 869.8 -1.6 870.2 -3.2C871.2 -6.6 864.2 -8.4 866.2 -16.0L872.8 -40.8C876.0 -52.2 886.4 -68.6 894.8 -68.6C901.8 -68.6 894.4 -56.8 900.2 -56.8ZM998.4 -141.6C989.6 -141.6 970.6 -133.2 951.0 -130.0C949.2 -129.6 947.6 -128.8 947.2 -127.2C946.2 -123.6 953.2 -121.6 951.2 -114.0L925.0 -15.8C923.0 -8.2 915.0 -6.6 914.2 -3.2C913.6 -1.4 914.6 0.0 916.4 0.0L968.4 0.0C970.2 0.0 972.0 -1.6 972.4 -3.2C973.4 -6.6 966.2 -8.2 968.4 -15.8L974.4 -38.8L981.6 -42.8C982.8 -39.4 983.8 -36.0 985.0 -32.4C990.2 -17.4 995.0 1.2 1021.8 0.2C1041.0 -0.6 1055.8 -11.4 1059.6 -31.6C1060.0 -34.0 1058.8 -35.0 1057.2 -35.0C1056.4 -35.0 1055.6 -34.8 1054.8 -34.2C1050.4 -30.8 1052.2 -19.2 1039.4 -19.2C1033.6 -19.2 1027.0 -48.4 1022.4 -66.0C1036.4 -73.6 1047.6 -79.6 1051.8 -81.6C1056.6 -84.0 1063.8 -86.6 1064.6 -89.2C1065.0 -91.0 1063.8 -92.0 1061.2 -92.0L1022.0 -92.0C1021.0 -92.0 1018.0 -91.2 1018.0 -88.8C1018.0 -88.0 1019.6 -83.0 1019.0 -81.8C1016.4 -77.6 994.6 -66.0 979.4 -57.0L996.2 -119.6C997.6 -125.0 999.0 -129.2 1000.4 -134.2C1001.2 -137.2 1002.0 -141.6 998.4 -141.6ZM1170.6 1.6C1191.6 1.6 1206.4 -12.6 1210.2 -27.0C1210.8 -29.0 1210.2 -31.2 1208.0 -31.2C1205.8 -31.2 1204.0 -27.6 1201.2 -23.8C1198.6 -19.6 1195.0 -16.6 1190.0 -16.6C1185.4 -16.6 1185.4 -21.4 1186.6 -26.0L1201.8 -82.8C1203.0 -82.6 1207.2 -82.6 1208.8 -82.4C1214.6 -82.2 1219.2 -83.4 1221.0 -89.8C1222.4 -95.0 1219.8 -93.4 1216.2 -93.4C1211.8 -93.4 1203.0 -93.4 1204.0 -98.2C1205.6 -104.6 1206.4 -107.8 1210.0 -121.0C1211.8 -127.8 1211.0 -129.0 1206.2 -129.0C1203.6 -129.0 1202.8 -126.4 1202.4 -124.6C1196.2 -103.6 1164.2 -94.6 1148.4 -92.2C1143.8 -91.4 1143.2 -89.6 1142.2 -85.6C1140.6 -80.2 1145.2 -82.4 1148.8 -82.2C1155.0 -82.2 1157.8 -80.8 1156.6 -76.6L1145.8 -36.0C1139.2 -11.8 1150.2 1.6 1170.6 1.6ZM1267.2 1.8C1299.8 1.8 1330.6 -16.8 1338.4 -46.0C1346.4 -76.0 1326.6 -93.6 1292.6 -93.6C1259.2 -93.6 1230.4 -75.8 1222.4 -46.0C1214.6 -17.2 1235.2 1.8 1267.2 1.8ZM1278.0 -18.0C1266.6 -18.0 1262.4 -38.4 1268.0 -59.4C1270.4 -68.6 1275.8 -73.8 1282.0 -73.8C1293.2 -73.8 1297.6 -53.4 1292.0 -32.4C1289.4 -23.2 1284.0 -18.0 1278.0 -18.0ZM1369.2 11.0C1358.8 11.0 1348.8 17.6 1346.4 26.6C1341.6 44.0 1363.2 48.0 1374.0 48.0C1405.8 48.0 1442.6 28.2 1457.6 -27.0L1469.4 -70.4C1470.8 -75.4 1472.0 -78.8 1473.2 -83.6C1474.0 -86.2 1475.0 -90.8 1471.2 -90.8C1465.8 -90.8 1451.8 -85.2 1429.4 -81.0C1428.8 -80.8 1427.6 -80.6 1426.4 -80.2C1423.4 -89.0 1416.4 -93.6 1405.4 -93.6C1382.4 -93.6 1355.6 -78.0 1347.0 -46.0C1338.0 -12.4 1357.0 1.8 1380.0 1.8C1399.4 1.8 1414.0 -12.6 1422.8 -39.8C1424.4 -40.6 1425.6 -40.8 1424.6 -37.6C1421.2 -24.0 1411.6 -10.4 1405.8 -5.6L1401.4 10.8C1397.6 25.0 1393.0 35.0 1381.8 36.8C1374.4 37.6 1372.0 33.8 1373.0 29.8C1374.6 23.4 1380.8 26.0 1382.2 20.4C1383.6 15.0 1376.8 11.0 1369.2 11.0ZM1390.2 -45.2C1394.6 -62.0 1402.8 -72.6 1410.6 -72.6C1418.2 -72.6 1420.6 -63.0 1416.2 -46.8C1411.6 -30.0 1403.8 -19.2 1395.8 -19.2C1388.4 -19.2 1385.8 -29.0 1390.2 -45.2ZM1521.8 -28.2L1528.6 -31.2C1537.2 -35.4 1565.0 -45.2 1570.6 -66.0C1573.2 -76.0 1571.0 -93.6 1539.8 -93.6C1505.4 -93.6 1480.6 -72.0 1473.6 -46.0C1465.6 -15.8 1486.8 1.6 1516.0 1.6C1554.8 1.6 1573.2 -28.6 1574.2 -32.6C1574.6 -34.0 1573.8 -35.4 1572.4 -35.4C1571.6 -35.4 1570.8 -35.0 1569.6 -33.8C1563.2 -26.0 1551.2 -21.2 1539.8 -21.2C1531.8 -21.2 1525.6 -23.4 1521.8 -28.2ZM1539.6 -74.0C1547.2 -74.0 1548.2 -65.2 1543.0 -58.6C1535.4 -48.8 1527.2 -43.6 1518.0 -38.6C1517.6 -42.8 1518.0 -48.0 1519.8 -54.0C1522.2 -63.0 1531.2 -74.0 1539.6 -74.0ZM1617.4 1.6C1638.4 1.6 1653.2 -12.6 1657.0 -27.0C1657.6 -29.0 1657.0 -31.2 1654.8 -31.2C1652.6 -31.2 1650.8 -27.6 1648.0 -23.8C1645.4 -19.6 1641.8 -16.6 1636.8 -16.6C1632.2 -16.6 1632.2 -21.4 1633.4 -26.0L1648.6 -82.8C1649.8 -82.6 1654.0 -82.6 1655.6 -82.4C1661.4 -82.2 1666.0 -83.4 1667.8 -89.8C1669.2 -95.0 1666.6 -93.4 1663.0 -93.4C1658.6 -93.4 1649.8 -93.4 1650.8 -98.2C1652.4 -104.6 1653.2 -107.8 1656.8 -121.0C1658.6 -127.8 1657.8 -129.0 1653.0 -129.0C1650.4 -129.0 1649.6 -126.4 1649.2 -124.6C1643.0 -103.6 1611.0 -94.6 1595.2 -92.2C1590.6 -91.4 1590.0 -89.6 1589.0 -85.6C1587.4 -80.2 1592.0 -82.4 1595.6 -82.2C1601.8 -82.2 1604.6 -80.8 1603.4 -76.6L1592.6 -36.0C1586.0 -11.8 1597.0 1.6 1617.4 1.6ZM1785.2 -38.6L1792.0 -58.8C1801.0 -86.2 1782.4 -93.6 1770.0 -93.6C1744.0 -93.6 1725.6 -60.6 1716.4 -39.0C1715.6 -36.8 1714.8 -37.2 1714.2 -37.8L1735.4 -112.6C1736.8 -118.0 1740.2 -129.0 1741.6 -134.4C1742.4 -137.0 1743.4 -141.6 1739.6 -141.6C1734.2 -141.6 1729.6 -132.0 1695.4 -131.2C1692.2 -131.2 1690.8 -128.6 1690.4 -127.0C1689.4 -123.4 1697.0 -124.2 1694.2 -113.8L1668.0 -15.8C1666.0 -8.2 1658.0 -6.6 1657.2 -3.2C1656.8 -1.4 1657.8 0.0 1659.4 0.0L1711.4 0.0C1713.2 0.0 1715.0 -1.4 1715.6 -3.2C1716.4 -6.6 1710.8 -8.4 1711.4 -15.8L1711.4 -16.2C1716.6 -36.0 1736.8 -62.8 1744.8 -63.0C1749.6 -63.0 1750.4 -57.4 1746.6 -47.6L1742.0 -35.8C1733.4 -14.0 1740.2 1.6 1760.6 1.6C1793.6 1.6 1804.8 -20.6 1808.6 -31.0C1809.4 -33.6 1808.2 -34.8 1806.6 -34.8C1804.8 -34.8 1802.6 -33.6 1801.6 -31.0C1799.2 -24.6 1794.4 -19.2 1788.8 -19.2C1784.6 -19.2 1780.2 -23.4 1785.2 -38.6ZM1865.6 -28.2L1872.4 -31.2C1881.0 -35.4 1908.8 -45.2 1914.4 -66.0C1917.0 -76.0 1914.8 -93.6 1883.6 -93.6C1849.2 -93.6 1824.4 -72.0 1817.4 -46.0C1809.4 -15.8 1830.6 1.6 1859.8 1.6C1898.6 1.6 1917.0 -28.6 1918.0 -32.6C1918.4 -34.0 1917.6 -35.4 1916.2 -35.4C1915.4 -35.4 1914.6 -35.0 1913.4 -33.8C1907.0 -26.0 1895.0 -21.2 1883.6 -21.2C1875.6 -21.2 1869.4 -23.4 1865.6 -28.2ZM1883.4 -74.0C1891.0 -74.0 1892.0 -65.2 1886.8 -58.6C1879.2 -48.8 1871.0 -43.6 1861.8 -38.6C1861.4 -42.8 1861.8 -48.0 1863.6 -54.0C1866.0 -63.0 1875.0 -74.0 1883.4 -74.0ZM2002.8 -56.8C2012.4 -56.8 2025.8 -68.2 2029.4 -81.6C2031.4 -89.0 2024.8 -93.6 2016.0 -93.6C2005.2 -93.6 1991.2 -80.2 1983.4 -70.2C1984.6 -74.6 1987.0 -81.8 1988.0 -85.4C1988.4 -87.4 1989.4 -92.0 1985.8 -92.0C1980.2 -92.0 1961.0 -84.8 1938.6 -80.4C1936.6 -80.0 1935.0 -79.4 1934.6 -77.8C1933.6 -74.2 1940.6 -72.2 1938.6 -64.6L1925.6 -16.0C1923.4 -8.4 1915.6 -6.6 1914.6 -3.2C1914.2 -1.6 1915.2 0.0 1917.0 0.0L1968.8 0.0C1970.6 0.0 1972.4 -1.6 1972.8 -3.2C1973.8 -6.6 1966.8 -8.4 1968.8 -16.0L1975.4 -40.8C1978.6 -52.2 1989.0 -68.6 1997.4 -68.6C2004.4 -68.6 1997.0 -56.8 2002.8 -56.8Z"/></svg></h2>
+    <p>Have a project in mind, or just want to say hi?</p>
+    <a class="btn" href="#contact">Get in touch <svg class="moon" viewBox="0 0 24 24" aria-hidden="true"><path d="M20.6 14.6A8.6 8.6 0 0 1 9.4 3.4a8.6 8.6 0 1 0 11.2 11.2z"/></svg></a>
+  </section>
+</div>
+
+<!-- ======================================================= -->
+<!--                        WORK                             -->
+<!-- ======================================================= -->
+<main id="work" class="view work">
+  <h1 class="page-title"><span class="sr">My works</span><svg class="tsvg" aria-hidden="true" focusable="false" viewBox="2.1 -143.6 1008.2 188.2"><path fill="currentColor" d="M101.2 -129.0L52.6 -129.0C51.0 -129.0 49.2 -127.6 48.8 -126.0C48.0 -123.2 55.4 -120.2 52.8 -113.2L16.0 -15.6C13.4 -8.8 5.0 -6.2 4.2 -3.0C3.8 -1.4 4.8 0.0 6.4 0.0L42.4 0.0C44.0 0.0 45.8 -1.4 46.2 -3.0C47.0 -6.0 33.0 -11.4 49.4 -56.0L60.0 -83.8L73.4 -7.0C74.4 -0.4 78.2 1.6 81.0 1.6C83.2 1.6 85.6 0.4 86.8 -1.6L141.2 -80.2L137.4 -49.0C133.4 -18.4 108.8 -6.2 108.0 -3.0C107.6 -1.4 108.6 0.0 110.2 0.0L182.4 0.0C184.0 0.0 185.8 -1.4 186.2 -3.0C187.0 -6.0 180.0 -8.8 180.8 -15.6L192.4 -106.4C194.0 -119.4 203.4 -123.0 204.2 -126.0C204.6 -127.6 203.6 -129.0 202.0 -129.0L159.2 -129.0C157.0 -129.0 154.6 -127.8 153.2 -125.6L115.0 -71.6L105.4 -125.6C105.0 -127.8 103.6 -129.0 101.2 -129.0ZM312.0 -57.0C314.4 -61.4 316.0 -65.4 317.0 -69.0C322.6 -91.2 305.4 -98.4 288.4 -95.6C284.6 -95.0 278.8 -90.2 280.2 -89.4C291.6 -83.2 287.8 -59.4 273.0 -34.0C269.2 -27.6 263.4 -19.0 255.2 -19.0C250.4 -19.0 250.4 -26.8 251.6 -36.0L255.4 -71.6C255.8 -76.6 258.0 -80.2 259.4 -85.0C260.0 -87.6 261.0 -92.2 257.4 -92.2C251.8 -92.2 234.8 -84.8 212.4 -80.6C210.4 -80.2 208.8 -79.4 208.4 -77.8C207.4 -74.2 212.0 -71.8 212.2 -64.6L212.8 -40.0C213.6 -18.4 218.4 -3.2 237.4 -3.2C241.2 -3.2 246.0 -4.0 251.0 -5.2C241.4 4.4 230.6 11.0 219.0 11.0C203.2 11.0 212.2 -0.6 205.6 -0.6C199.8 -0.6 187.0 8.0 183.8 22.4C182.0 30.0 184.2 42.6 199.6 42.6C233.8 42.6 285.2 -1.2 312.0 -57.0ZM551.0 -77.4C551.8 -89.6 545.0 -96.8 534.6 -96.8C530.8 -96.8 526.4 -95.8 521.8 -93.8C518.0 -92.2 509.4 -85.2 510.8 -84.6C523.6 -78.8 530.6 -61.4 519.4 -39.8C513.2 -28.2 502.4 -19.6 492.2 -19.6C483.0 -19.6 478.4 -25.6 476.8 -33.2C488.2 -42.4 497.6 -51.8 503.2 -65.6C507.8 -77.0 501.8 -85.0 491.4 -85.0C469.8 -85.0 453.0 -63.2 448.0 -44.0C445.8 -35.8 445.4 -28.2 447.0 -21.8C444.8 -20.6 442.6 -19.4 440.4 -19.4C435.2 -19.4 431.0 -26.0 434.6 -39.8C438.4 -54.0 450.0 -73.0 464.0 -87.4C466.0 -89.6 466.4 -94.8 462.8 -95.0C460.8 -95.2 459.6 -93.8 456.6 -92.6C454.6 -91.6 452.4 -91.4 450.2 -91.4C440.0 -91.4 427.4 -99.0 416.0 -100.0C407.2 -100.8 398.2 -93.8 394.6 -84.8C391.4 -76.4 391.4 -69.8 394.4 -63.6C395.0 -62.6 395.8 -62.2 396.4 -62.2C398.0 -62.2 399.6 -63.8 399.8 -65.2C400.4 -71.2 403.6 -73.0 408.4 -73.0C414.6 -73.0 423.2 -70.2 432.0 -70.2C435.4 -70.2 438.8 -70.6 442.0 -71.8C443.4 -72.2 443.2 -70.6 442.0 -70.0C424.2 -62.6 395.2 -48.2 389.0 -25.6C383.8 -6.2 400.8 0.0 413.6 0.0C426.0 0.0 438.2 -5.8 450.0 -13.8C454.8 -5.2 464.0 0.0 477.4 0.0C512.8 0.0 549.8 -43.6 551.0 -77.4ZM476.2 -43.4C476.6 -50.6 480.8 -70.8 488.8 -71.4C493.0 -71.6 491.2 -65.4 489.0 -61.0C486.0 -55.0 481.8 -49.4 476.2 -43.4ZM595.2 1.8C627.8 1.8 658.6 -16.8 666.4 -46.0C674.4 -76.0 654.6 -93.6 620.6 -93.6C587.2 -93.6 558.4 -75.8 550.4 -46.0C542.6 -17.2 563.2 1.8 595.2 1.8ZM606.0 -18.0C594.6 -18.0 590.4 -38.4 596.0 -59.4C598.4 -68.6 603.8 -73.8 610.0 -73.8C621.2 -73.8 625.6 -53.4 620.0 -32.4C617.4 -23.2 612.0 -18.0 606.0 -18.0ZM750.6 -56.8C760.2 -56.8 773.6 -68.2 777.2 -81.6C779.2 -89.0 772.6 -93.6 763.8 -93.6C753.0 -93.6 739.0 -80.2 731.2 -70.2C732.4 -74.6 734.8 -81.8 735.8 -85.4C736.2 -87.4 737.2 -92.0 733.6 -92.0C728.0 -92.0 708.8 -84.8 686.4 -80.4C684.4 -80.0 682.8 -79.4 682.4 -77.8C681.4 -74.2 688.4 -72.2 686.4 -64.6L673.4 -16.0C671.2 -8.4 663.4 -6.6 662.4 -3.2C662.0 -1.6 663.0 0.0 664.8 0.0L716.6 0.0C718.4 0.0 720.2 -1.6 720.6 -3.2C721.6 -6.6 714.6 -8.4 716.6 -16.0L723.2 -40.8C726.4 -52.2 736.8 -68.6 745.2 -68.6C752.2 -68.6 744.8 -56.8 750.6 -56.8ZM848.8 -141.6C840.0 -141.6 821.0 -133.2 801.4 -130.0C799.6 -129.6 798.0 -128.8 797.6 -127.2C796.6 -123.6 803.6 -121.6 801.6 -114.0L775.4 -15.8C773.4 -8.2 765.4 -6.6 764.6 -3.2C764.0 -1.4 765.0 0.0 766.8 0.0L818.8 0.0C820.6 0.0 822.4 -1.6 822.8 -3.2C823.8 -6.6 816.6 -8.2 818.8 -15.8L824.8 -38.8L832.0 -42.8C833.2 -39.4 834.2 -36.0 835.4 -32.4C840.6 -17.4 845.4 1.2 872.2 0.2C891.4 -0.6 906.2 -11.4 910.0 -31.6C910.4 -34.0 909.2 -35.0 907.6 -35.0C906.8 -35.0 906.0 -34.8 905.2 -34.2C900.8 -30.8 902.6 -19.2 889.8 -19.2C884.0 -19.2 877.4 -48.4 872.8 -66.0C886.8 -73.6 898.0 -79.6 902.2 -81.6C907.0 -84.0 914.2 -86.6 915.0 -89.2C915.4 -91.0 914.2 -92.0 911.6 -92.0L872.4 -92.0C871.4 -92.0 868.4 -91.2 868.4 -88.8C868.4 -88.0 870.0 -83.0 869.4 -81.8C866.8 -77.6 845.0 -66.0 829.8 -57.0L846.6 -119.6C848.0 -125.0 849.4 -129.2 850.8 -134.2C851.6 -137.2 852.4 -141.6 848.8 -141.6ZM964.8 -19.2C963.6 -15.0 959.2 -12.4 952.6 -12.4C946.8 -12.4 943.4 -14.6 944.2 -18.0C945.0 -21.2 949.4 -22.0 950.2 -24.6C951.2 -28.0 944.2 -32.2 933.6 -32.0C924.2 -31.8 916.0 -27.8 914.0 -20.0C910.8 -7.2 924.8 1.6 948.6 1.6C965.6 1.6 997.4 -5.0 1004.2 -30.4C1013.2 -64.0 958.6 -54.0 963.4 -72.4C964.8 -77.0 969.2 -79.8 975.8 -79.8C981.4 -79.8 983.8 -77.8 982.8 -74.4C982.0 -71.4 977.2 -70.8 976.4 -68.0C975.8 -66.2 978.0 -64.8 981.6 -64.2C988.6 -63.0 1005.2 -64.8 1007.8 -74.2C1011.0 -86.0 997.8 -93.6 977.4 -93.6C955.8 -93.6 930.8 -86.6 925.2 -66.2C916.6 -34.0 969.6 -37.2 964.8 -19.2Z"/></svg></h1>
+  <span class="sub">Case studies, artwork, and design work from my time at Sheppard Contemporary.</span>
+
+  <section class="wsec">
+    <h2>Case studies</h2>
+    <p class="sub">UX/UI and type design, from research to final screens.</p>
+    <div class="grid">
+      <a class="proj" href="#byhand">
+        <div class="pic" style="background:#f8ecdc"><img src="assets/byhand/hero.png" alt="by hand. app on two phones" style="object-position:58% 45%"></div>
+        <div class="info"><div class="kind"><span>Mobile App</span><span>UX/UI</span></div><h3>by hand.</h3><p>Learn the skills of cooking without a recipe.</p><span class="go">View case study →</span></div>
+      </a>
+      <a class="proj" href="#moolah">
+        <div class="pic" style="background:#ffb9d3"><img src="assets/moolah/laptop.png" alt="Get Moolah on a laptop" style="object-position:50% 40%"></div>
+        <div class="info"><div class="kind"><span>Website</span><span>UX/UI</span></div><h3>Get Moolah</h3><p>Learn to save &amp; budget while earning.</p><span class="go">View case study →</span></div>
+      </a>
+      <div class="proj soon" aria-label="Typeface design case study, coming soon">
+        <div class="pic ph"><span><svg class="moon" viewBox="0 0 24 24" aria-hidden="true"><path d="M20.6 14.6A8.6 8.6 0 0 1 9.4 3.4a8.6 8.6 0 1 0 11.2 11.2z"/></svg>Coming soon</span></div>
+        <div class="info"><div class="kind"><span>Type Design</span><span>Coming soon</span></div><h3>Basque-inspired typeface</h3><p>A typeface design case study, coming soon.</p></div>
+      </div>
+    </div>
+  </section>
+
+  <section class="wsec">
+    <h2>Artworks</h2>
+    <p class="sub">My specialty: portraits drawn in ballpoint pen.</p>
+    <div class="tiles "><div class="ph"><span><svg class="moon" viewBox="0 0 24 24" aria-hidden="true"><path d="M20.6 14.6A8.6 8.6 0 0 1 9.4 3.4a8.6 8.6 0 1 0 11.2 11.2z"/></svg>Portrait coming soon</span></div><div class="ph"><span><svg class="moon" viewBox="0 0 24 24" aria-hidden="true"><path d="M20.6 14.6A8.6 8.6 0 0 1 9.4 3.4a8.6 8.6 0 1 0 11.2 11.2z"/></svg>Portrait coming soon</span></div><div class="ph"><span><svg class="moon" viewBox="0 0 24 24" aria-hidden="true"><path d="M20.6 14.6A8.6 8.6 0 0 1 9.4 3.4a8.6 8.6 0 1 0 11.2 11.2z"/></svg>Portrait coming soon</span></div><div class="ph"><span><svg class="moon" viewBox="0 0 24 24" aria-hidden="true"><path d="M20.6 14.6A8.6 8.6 0 0 1 9.4 3.4a8.6 8.6 0 1 0 11.2 11.2z"/></svg>Portrait coming soon</span></div></div>
+  </section>
+
+  <section class="wsec">
+    <h2>Sheppard Contemporary</h2>
+    <p class="sub">Design work as an intern at Sheppard Contemporary Gallery, University of Nevada, Reno.</p>
+    <div class="tiles wide"><div class="ph"><span><svg class="moon" viewBox="0 0 24 24" aria-hidden="true"><path d="M20.6 14.6A8.6 8.6 0 0 1 9.4 3.4a8.6 8.6 0 1 0 11.2 11.2z"/></svg>Project coming soon</span></div><div class="ph"><span><svg class="moon" viewBox="0 0 24 24" aria-hidden="true"><path d="M20.6 14.6A8.6 8.6 0 0 1 9.4 3.4a8.6 8.6 0 1 0 11.2 11.2z"/></svg>Project coming soon</span></div><div class="ph"><span><svg class="moon" viewBox="0 0 24 24" aria-hidden="true"><path d="M20.6 14.6A8.6 8.6 0 0 1 9.4 3.4a8.6 8.6 0 1 0 11.2 11.2z"/></svg>Project coming soon</span></div></div>
+  </section>
+</main>
+
+<!-- ======================================================= -->
+<!--                        ABOUT                            -->
+<!-- ======================================================= -->
+<section id="about" class="view about">
+  <svg class="astar a1" viewBox="0 0 100 100" aria-hidden="true"><defs><pattern id="ad1" width="7" height="7" patternUnits="userSpaceOnUse"><circle cx="3.5" cy="3.5" r="1.9" fill="currentColor"/></pattern></defs><path fill="url(#ad1)" d="M50 0C53 30 70 47 100 50C70 53 53 70 50 100C47 70 30 53 0 50C30 47 47 30 50 0Z"/></svg>
+  <svg class="astar a2" viewBox="0 0 100 100" aria-hidden="true"><defs><pattern id="ad2" width="7" height="7" patternUnits="userSpaceOnUse"><circle cx="3.5" cy="3.5" r="1.9" fill="currentColor"/></pattern></defs><path fill="url(#ad2)" d="M50 0C53 30 70 47 100 50C70 53 53 70 50 100C47 70 30 53 0 50C30 47 47 30 50 0Z"/></svg>
+  <svg class="astar a3" viewBox="0 0 100 100" aria-hidden="true"><defs><pattern id="ad3" width="7" height="7" patternUnits="userSpaceOnUse"><circle cx="3.5" cy="3.5" r="1.9" fill="currentColor"/></pattern></defs><path fill="url(#ad3)" d="M50 0C53 30 70 47 100 50C70 53 53 70 50 100C47 70 30 53 0 50C30 47 47 30 50 0Z"/></svg>
+  <svg class="astar a4" viewBox="0 0 100 100" aria-hidden="true"><defs><pattern id="ad4" width="7" height="7" patternUnits="userSpaceOnUse"><circle cx="3.5" cy="3.5" r="1.9" fill="currentColor"/></pattern></defs><path fill="url(#ad4)" d="M50 0C53 30 70 47 100 50C70 53 53 70 50 100C47 70 30 53 0 50C30 47 47 30 50 0Z"/></svg>
+  <svg class="astar a5" viewBox="0 0 100 100" aria-hidden="true"><defs><pattern id="ad5" width="7" height="7" patternUnits="userSpaceOnUse"><circle cx="3.5" cy="3.5" r="1.9" fill="currentColor"/></pattern></defs><path fill="url(#ad5)" d="M50 0C53 30 70 47 100 50C70 53 53 70 50 100C47 70 30 53 0 50C30 47 47 30 50 0Z"/></svg>
+  <h1 class="page-title"><span class="sr">About me</span><svg class="tsvg" aria-hidden="true" focusable="false" viewBox="-0.3 -143.6 1041.6 147.4"><path fill="currentColor" d="M80.0 -107.0C60.6 -75.2 33.6 -37.8 16.4 -16.0C11.4 -9.6 3.0 -6.8 1.8 -3.0C1.4 -1.4 2.6 0.0 4.2 0.0L40.8 0.0C42.4 0.0 44.2 -1.4 44.6 -3.0C45.4 -6.0 36.2 -9.2 40.6 -15.8L48.8 -28.2L89.4 -28.2L89.8 -25.0C91.2 -13.0 66.6 -10.8 63.8 -5.4C61.8 -1.8 64.4 0.0 66.0 0.0L149.0 0.0C150.6 0.0 152.4 -1.4 152.8 -3.0C153.8 -6.8 146.8 -9.6 145.4 -15.8C137.2 -50.8 131.8 -92.8 130.0 -111.0C128.2 -129.8 120.4 -129.0 118.6 -129.0L92.6 -129.0L81.4 -129.0C79.2 -129.0 77.6 -126.8 77.8 -124.4ZM83.2 -80.6L87.4 -46.2L60.4 -46.2ZM283.4 -47.2C296.6 -78.8 278.6 -93.6 259.2 -93.6C240.0 -93.6 226.8 -78.6 217.0 -55.4C216.0 -53.2 213.6 -54.0 214.6 -56.0L227.0 -79.6L237.8 -120.0C239.2 -125.0 240.4 -128.8 241.8 -133.8C242.4 -136.4 243.8 -141.6 239.8 -141.6C234.4 -141.6 214.8 -134.2 192.6 -130.0C190.6 -129.6 189.0 -128.8 188.6 -127.2C187.6 -123.4 194.8 -122.0 192.4 -113.2L183.6 -80.6C182.0 -74.2 180.4 -70.4 179.0 -64.6C169.0 -27.6 180.8 -4.8 206.0 0.2C206.2 0.2 206.4 0.2 206.4 0.2C209.2 1.0 212.4 1.4 215.8 1.4C237.0 1.4 268.6 -12.8 283.4 -47.2ZM241.0 -45.0C235.6 -29.6 228.8 -19.2 222.2 -19.2C218.4 -19.2 211.4 -22.0 215.8 -38.8C219.4 -51.8 230.4 -72.6 238.4 -72.6C246.8 -72.6 246.0 -59.6 241.0 -45.0ZM338.6 1.8C371.2 1.8 402.0 -16.8 409.8 -46.0C417.8 -76.0 398.0 -93.6 364.0 -93.6C330.6 -93.6 301.8 -75.8 293.8 -46.0C286.0 -17.2 306.6 1.8 338.6 1.8ZM349.4 -18.0C338.0 -18.0 333.8 -38.4 339.4 -59.4C341.8 -68.6 347.2 -73.8 353.4 -73.8C364.6 -73.8 369.0 -53.4 363.4 -32.4C360.8 -23.2 355.4 -18.0 349.4 -18.0ZM534.8 -39.8C538.2 -52.6 543.2 -68.2 548.0 -84.6C548.8 -87.2 549.2 -92.0 546.0 -92.0C540.6 -92.0 519.4 -84.6 497.0 -80.4C495.0 -80.0 493.4 -79.2 493.0 -77.6C492.0 -74.0 499.0 -72.0 497.0 -64.4L491.0 -40.4C486.2 -29.2 477.6 -19.2 470.6 -19.2C465.2 -19.2 463.6 -25.4 466.0 -34.6L476.0 -71.6C477.4 -76.6 478.8 -80.2 480.0 -84.8C480.8 -87.4 481.8 -92.2 478.0 -92.2C472.6 -92.2 453.0 -84.8 430.6 -80.6C428.8 -80.2 427.2 -79.4 426.8 -77.8C425.8 -74.2 432.8 -72.2 430.6 -64.6L423.0 -36.2C415.4 -7.8 434.6 0.2 448.0 0.2C464.4 0.2 480.4 -12.8 487.4 -24.4C485.8 -9.8 491.2 1.6 513.4 1.6C547.8 1.6 556.4 -25.2 560.2 -35.6C561.0 -38.2 559.8 -39.6 558.2 -39.6C556.4 -39.6 554.2 -38.2 553.4 -35.6C551.0 -29.2 547.6 -18.2 539.0 -18.2C530.2 -18.2 532.2 -30.0 534.8 -39.8ZM602.6 1.6C623.6 1.6 638.4 -12.6 642.2 -27.0C642.8 -29.0 642.2 -31.2 640.0 -31.2C637.8 -31.2 636.0 -27.6 633.2 -23.8C630.6 -19.6 627.0 -16.6 622.0 -16.6C617.4 -16.6 617.4 -21.4 618.6 -26.0L633.8 -82.8C635.0 -82.6 639.2 -82.6 640.8 -82.4C646.6 -82.2 651.2 -83.4 653.0 -89.8C654.4 -95.0 651.8 -93.4 648.2 -93.4C643.8 -93.4 635.0 -93.4 636.0 -98.2C637.6 -104.6 638.4 -107.8 642.0 -121.0C643.8 -127.8 643.0 -129.0 638.2 -129.0C635.6 -129.0 634.8 -126.4 634.4 -124.6C628.2 -103.6 596.2 -94.6 580.4 -92.2C575.8 -91.4 575.2 -89.6 574.2 -85.6C572.6 -80.2 577.2 -82.4 580.8 -82.2C587.0 -82.2 589.8 -80.8 588.6 -76.6L577.8 -36.0C571.2 -11.8 582.2 1.6 602.6 1.6ZM776.2 -69.6C777.8 -75.0 779.6 -79.8 781.0 -85.0C781.6 -87.6 782.6 -92.2 778.8 -92.2C773.4 -92.2 768.8 -82.8 734.6 -82.0C731.4 -81.8 730.0 -79.2 729.6 -77.8C728.6 -74.0 736.4 -75.0 733.6 -64.4L720.4 -15.8C718.4 -8.2 710.6 -6.6 709.6 -3.2C709.2 -1.4 710.2 0.0 712.0 0.0L764.0 0.0C765.6 0.0 767.6 -1.4 768.0 -3.2C768.8 -6.6 763.4 -8.4 763.8 -15.8L763.8 -16.2C769.2 -35.8 788.4 -63.0 796.2 -63.0C800.8 -63.0 801.2 -57.2 798.8 -47.4L790.4 -16.2C788.4 -8.4 779.2 -6.6 778.2 -3.2C777.8 -1.4 778.8 0.0 780.6 0.0L832.6 0.0C834.4 0.0 836.2 -1.4 836.6 -3.2C837.8 -7.8 833.4 -8.6 833.0 -15.4C837.8 -35.2 857.8 -63.0 865.8 -63.0C870.6 -63.0 871.4 -57.4 867.6 -47.6L863.0 -35.8C854.4 -14.0 861.2 1.6 881.6 1.6C914.6 1.6 925.8 -20.6 929.6 -31.0C930.6 -33.6 929.4 -34.8 927.6 -34.8C925.8 -34.8 923.6 -33.6 922.8 -31.0C920.4 -24.6 915.4 -19.2 909.8 -19.2C905.6 -19.2 901.2 -23.4 906.4 -38.6L913.0 -58.8C922.2 -86.2 903.4 -93.6 891.0 -93.6C865.2 -93.6 847.4 -61.2 838.4 -39.4L843.6 -58.8C852.0 -86.2 833.8 -93.6 821.4 -93.6C795.4 -93.6 778.0 -61.0 769.0 -39.2C768.0 -37.2 767.4 -37.4 766.8 -37.8ZM986.8 -28.2L993.6 -31.2C1002.2 -35.4 1030.0 -45.2 1035.6 -66.0C1038.2 -76.0 1036.0 -93.6 1004.8 -93.6C970.4 -93.6 945.6 -72.0 938.6 -46.0C930.6 -15.8 951.8 1.6 981.0 1.6C1019.8 1.6 1038.2 -28.6 1039.2 -32.6C1039.6 -34.0 1038.8 -35.4 1037.4 -35.4C1036.6 -35.4 1035.8 -35.0 1034.6 -33.8C1028.2 -26.0 1016.2 -21.2 1004.8 -21.2C996.8 -21.2 990.6 -23.4 986.8 -28.2ZM1004.6 -74.0C1012.2 -74.0 1013.2 -65.2 1008.0 -58.6C1000.4 -48.8 992.2 -43.6 983.0 -38.6C982.6 -42.8 983.0 -48.0 984.8 -54.0C987.2 -63.0 996.2 -74.0 1004.6 -74.0Z"/></svg></h1>
+  <div class="about-grid">
+    <figure class="polaroid">
+      <img src="assets/me/paloma-about.jpg" alt="Paloma in a burgundy dress, smiling and leaning on a balcony railing">
+      <figcaption class="hand">that's me!</figcaption>
+    </figure>
+    <div class="bio">
+      <p class="lead">I'm Paloma, a graphic designer based in Nevada who finds inspiration in <em>unexpected combinations</em> and the world around me.</p>
+      <p>I love exploring the relationship between typography, imagery, and composition, using design as a way to experiment, communicate, and tell stories.</p>
+      <p>My creative process is driven by curiosity, exploration, and a willingness to try something different :)! Please take a look at my work and don't hesitate to contact me!</p>
+      <div class="facts">
+        <div><small>Age</small><b>21</b></div>
+        <div><small>Based in</small><b>Nevada</b></div>
+        <div><small>Studying</small><b>University of Nevada, Reno<span>Graduating Spring 2028</span></b></div>
+        <div><small>Major / Minor</small><b>Graphic Design<span>Minor in Drawing</span></b></div>
+      </div>
+
+      <h2>Tools</h2>
+      <div class="pills"><span>Adobe Illustrator</span><span>Adobe InDesign</span><span>Adobe Photoshop</span><span>Figma</span></div>
+
+      <h2>Experience</h2>
+      <ul class="cv">
+        <li><b>Graphic Design Intern, Sheppard Contemporary Gallery</b><span>University of Nevada, Reno</span></li>
+        <li><b>Logo designs for the State of Nevada</b><span>Currently under review</span></li>
+      </ul>
+
+      <h2>Awards</h2>
+      <ul class="cv">
+        <li><b>Scholastic Art &amp; Writing Awards: Gold Keys</b><span>Multiple Gold Key awards</span></li>
+        <li><b>Scholastic American Visions nominee, Nevada</b><span>For my AP Art portfolio, senior year of high school</span></li>
+      </ul>
+
+      <div class="funfact"><span class="hand">fun fact!</span><p>My favorite music genre is R&amp;B, and my favorite artist is Rihanna.</p></div>
+      <div class="ctas"><a class="btn" href="#work">See my works →</a><a class="btn ghost" href="#contact">Say hi</a></div>
+    </div>
+  </div>
+</section>
+
+<!-- ======================================================= -->
+<!--                       CONTACT                           -->
+<!-- ======================================================= -->
+<section id="contact" class="view contact grainy">
+  <div>
+    <h1 class="page-title"><span class="sr">Contact</span><svg class="tsvg" aria-hidden="true" focusable="false" viewBox="16.0 -133.6 825.8 137.4"><path fill="currentColor" d="M73.4 1.6C114.4 1.6 137.8 -32.0 140.2 -41.2C142.4 -48.8 140.2 -53.0 133.0 -53.0C131.6 -53.0 123.8 -51.4 119.0 -40.6C115.0 -33.2 103.8 -27.8 91.2 -28.2C77.0 -28.6 61.0 -40.8 67.2 -70.2C72.0 -92.4 85.6 -106.8 100.8 -111.2C102.6 -111.6 104.6 -111.8 106.2 -111.8C114.0 -111.8 119.8 -107.6 116.8 -99.0C113.6 -89.4 100.4 -90.8 98.0 -82.0C96.2 -75.6 104.6 -67.6 119.6 -67.6C130.2 -67.6 145.6 -78.6 147.4 -95.0C150.4 -119.0 132.4 -131.6 101.8 -131.6C67.6 -131.6 31.8 -108.6 20.2 -65.2C10.2 -28.0 34.8 1.6 73.4 1.6ZM190.2 1.8C222.8 1.8 253.6 -16.8 261.4 -46.0C269.4 -76.0 249.6 -93.6 215.6 -93.6C182.2 -93.6 153.4 -75.8 145.4 -46.0C137.6 -17.2 158.2 1.8 190.2 1.8ZM201.0 -18.0C189.6 -18.0 185.4 -38.4 191.0 -59.4C193.4 -68.6 198.8 -73.8 205.0 -73.8C216.2 -73.8 220.6 -53.4 215.0 -32.4C212.4 -23.2 207.0 -18.0 201.0 -18.0ZM387.4 -38.6L394.0 -58.8C403.2 -86.2 384.6 -93.6 372.2 -93.6C346.0 -93.6 327.6 -60.6 318.6 -39.0C317.6 -37.0 317.0 -37.2 316.2 -37.8L325.8 -69.6C327.4 -75.0 329.2 -79.8 330.6 -85.0C331.2 -87.6 332.2 -92.2 328.4 -92.2C323.0 -92.2 318.6 -82.8 284.2 -82.0C281.0 -81.8 279.6 -79.2 279.2 -77.8C278.2 -74.0 286.0 -75.0 283.2 -64.4L270.2 -15.8C268.0 -8.2 260.2 -6.6 259.2 -3.2C258.8 -1.4 259.8 0.0 261.6 0.0L313.6 0.0C315.2 0.0 317.2 -1.4 317.6 -3.2C318.4 -6.6 313.0 -8.4 313.4 -15.8L313.4 -16.4C318.8 -36.2 339.0 -63.0 346.8 -63.0C351.6 -63.0 352.4 -57.4 348.6 -47.6L344.0 -35.8C335.6 -14.0 342.4 1.6 362.6 1.6C395.6 1.6 406.8 -20.6 410.6 -31.0C411.6 -33.6 410.4 -34.8 408.6 -34.8C406.8 -34.8 404.6 -33.6 403.8 -31.0C401.4 -24.6 396.6 -19.2 390.8 -19.2C386.6 -19.2 382.4 -23.4 387.4 -38.6ZM454.2 1.6C475.2 1.6 490.0 -12.6 493.8 -27.0C494.4 -29.0 493.8 -31.2 491.6 -31.2C489.4 -31.2 487.6 -27.6 484.8 -23.8C482.2 -19.6 478.6 -16.6 473.6 -16.6C469.0 -16.6 469.0 -21.4 470.2 -26.0L485.4 -82.8C486.6 -82.6 490.8 -82.6 492.4 -82.4C498.2 -82.2 502.8 -83.4 504.6 -89.8C506.0 -95.0 503.4 -93.4 499.8 -93.4C495.4 -93.4 486.6 -93.4 487.6 -98.2C489.2 -104.6 490.0 -107.8 493.6 -121.0C495.4 -127.8 494.6 -129.0 489.8 -129.0C487.2 -129.0 486.4 -126.4 486.0 -124.6C479.8 -103.6 447.8 -94.6 432.0 -92.2C427.4 -91.4 426.8 -89.6 425.8 -85.6C424.2 -80.2 428.8 -82.4 432.4 -82.2C438.6 -82.2 441.4 -80.8 440.2 -76.6L429.4 -36.0C422.8 -11.8 433.8 1.6 454.2 1.6ZM613.0 -36.2L621.4 -68.6C622.8 -74.0 624.2 -77.8 625.6 -83.0C626.2 -85.6 627.2 -90.2 623.6 -90.2C618.2 -90.2 606.2 -83.2 584.6 -79.0C581.8 -88.6 574.6 -93.6 563.2 -93.6C540.8 -93.6 514.4 -78.2 506.0 -46.2C497.0 -12.8 515.2 1.8 538.0 1.8C557.0 1.8 572.0 -12.8 580.8 -39.8C581.8 -40.4 582.6 -40.2 582.8 -39.4C583.0 -37.4 577.6 -24.8 571.6 -16.4C574.8 -5.8 583.4 1.6 597.0 1.6C619.0 1.6 631.2 -18.4 635.0 -28.8C636.0 -31.6 634.8 -33.0 633.0 -33.0C631.6 -33.0 629.6 -31.8 628.6 -29.6C625.4 -22.6 621.2 -19.2 617.0 -19.2C610.6 -19.2 610.6 -27.2 613.0 -36.2ZM549.2 -45.4C553.6 -62.2 561.2 -72.6 568.4 -72.6C575.8 -72.6 578.2 -63.0 573.8 -46.8C569.4 -30.0 561.2 -19.2 553.8 -19.2C546.6 -19.2 544.8 -29.2 549.2 -45.4ZM642.4 -46.0C635.4 -13.6 658.0 1.6 685.0 1.6C717.8 1.6 742.2 -20.6 748.2 -43.2C748.6 -44.6 748.0 -46.0 746.4 -46.0C745.4 -46.0 744.6 -44.6 742.8 -42.6C736.4 -35.8 725.4 -30.2 713.0 -30.2C695.6 -30.2 685.8 -41.2 688.2 -57.6C690.2 -69.6 700.4 -82.4 714.0 -82.4C719.4 -82.4 722.4 -79.6 721.2 -75.2C719.4 -68.8 711.0 -69.4 709.0 -62.2C707.8 -57.8 714.0 -53.2 721.6 -53.2C729.4 -53.2 743.8 -57.4 747.0 -69.8C751.6 -86.0 730.0 -93.8 709.6 -93.8C678.6 -93.8 649.0 -75.6 642.4 -46.0ZM789.0 1.6C810.0 1.6 824.8 -12.6 828.6 -27.0C829.2 -29.0 828.6 -31.2 826.4 -31.2C824.2 -31.2 822.4 -27.6 819.6 -23.8C817.0 -19.6 813.4 -16.6 808.4 -16.6C803.8 -16.6 803.8 -21.4 805.0 -26.0L820.2 -82.8C821.4 -82.6 825.6 -82.6 827.2 -82.4C833.0 -82.2 837.6 -83.4 839.4 -89.8C840.8 -95.0 838.2 -93.4 834.6 -93.4C830.2 -93.4 821.4 -93.4 822.4 -98.2C824.0 -104.6 824.8 -107.8 828.4 -121.0C830.2 -127.8 829.4 -129.0 824.6 -129.0C822.0 -129.0 821.2 -126.4 820.8 -124.6C814.6 -103.6 782.6 -94.6 766.8 -92.2C762.2 -91.4 761.6 -89.6 760.6 -85.6C759.0 -80.2 763.6 -82.4 767.2 -82.2C773.4 -82.2 776.2 -80.8 775.0 -76.6L764.2 -36.0C757.6 -11.8 768.6 1.6 789.0 1.6Z"/></svg></h1>
+    <span class="sub">Let's work together <svg class="moon" viewBox="0 0 24 24" aria-hidden="true"><path d="M20.6 14.6A8.6 8.6 0 0 1 9.4 3.4a8.6 8.6 0 1 0 11.2 11.2z"/></svg></span>
+  </div>
+  <div class="cgrid">
+  <div>
+    <ul>
+      <li><small>Email</small><a href="mailto:paloma.l.moon@gmail.com">paloma.l.moon@gmail.com</a></li>
+      <li><small>Instagram</small><a href="https://www.instagram.com/pa.lom.a_moon/" target="_blank" rel="noopener">@pa.lom.a_moon</a></li>
+      <li><small>TikTok</small><a href="https://www.tiktok.com/@palomaamoon" target="_blank" rel="noopener">@palomaamoon</a></li>
+    </ul>
+    <p class="hand note">Please take a look at my work and don't hesitate to contact me!</p>
+  </div>
+  <form class="cform" id="cform" novalidate>
+    <h2>Send me a message</h2>
+    <div class="row2">
+      <label>Name<input name="name" autocomplete="name" required></label>
+      <label>Email<input name="email" type="email" autocomplete="email" required></label>
+    </div>
+    <label>Message<textarea name="message" rows="5" required></textarea></label>
+    <p class="err" id="cform-err" role="alert"></p>
+    <button class="btn" type="submit">Send message →</button>
+    <p class="fine">This opens your email app with your message ready to send.</p>
+  </form>
+  </div>
+</section>
+
+<!-- ======================================================= -->
+<!--                       BY HAND.                          -->
+<!-- ======================================================= -->
+<section id="byhand" class="study view cs cs-bh">
+ <div class="crumb"><a href="#work">← All works</a></div>
+ <header class="blk hero2"><span class="dec moon-ht" aria-hidden="true"></span><span class="dec burst-ht" aria-hidden="true"></span><div class="wrap g-hero">
+  <div>
+   <p class="eyebrow">Case Study <svg class="emoon" viewBox="0 0 24 24" aria-hidden="true"><path d="M20.6 14.6A8.6 8.6 0 0 1 9.4 3.4a8.6 8.6 0 1 0 11.2 11.2z"/></svg> Mobile App</p>
+   <h1 class="cs-title">by hand.</h1>
+   <p class="lede big">Learn the skills of cooking without a recipe.</p>
+   <dl class="meta"><div><dt>Role</dt><dd>UX/UI student designer</dd></div><div><dt>Timeline</dt><dd>5 weeks</dd></div><div><dt>Tools</dt><dd>Figma, Adobe Illustrator</dd></div><div><dt>Platform</dt><dd>Mobile devices</dd></div></dl>
+  </div>
+  <div class="pc hero-img" style="aspect-ratio:578/638"><img src="assets/byhand/hero.png" alt="by hand. app shown on two phones" style="height:121.67%;left:-42.91%;top:-10.99%;width:179.07%"></div>
+ </div>
+ <div class="wrap"><div class="c-card glance"><div><h4>The problem</h4><p>Beginners don't know where to start, so they order takeout or follow recipes that assume they already know the basics.</p></div><div><h4>What I made</h4><p>A mobile app that teaches the basics of cooking and builds meals from what's already in your pantry.</p></div><div><h4>My role</h4><p>UX/UI student designer: research, user flow, wireframes, visual design and prototype.</p></div><div><h4>The result</h4><p>An interactive prototype with a full design system, from sign-up to saving a finished meal to your cookbook.</p></div></div></div>
+</header>
+
+ <div class="blk"><div class="wrap g-ps">
+  <div class="ps-txt">
+   <div class="shead"><p class="eyebrow">01 <svg class="emoon" viewBox="0 0 24 24" aria-hidden="true"><path d="M20.6 14.6A8.6 8.6 0 0 1 9.4 3.4a8.6 8.6 0 1 0 11.2 11.2z"/></svg> The challenge</p><h2>Cooking without the stress</h2></div>
+   <article class="c-card ps"><h3>Problem</h3><p>People often buy takeout after the fatigue of a long day, or open up a recipe because its the easy way to eat. People struggle to know what to do with the ingredients they have.</p></article>
+   <article class="c-card ps"><h3>Solution</h3><p>byhand helps by teaching you basic cooking skills, such as using what you have in your pantry to create a meal. Whether you're a beginner or just want a quick idea, byhand is a stress free cooking aid!</p></article>
+  </div>
+  <div class="pc ps-img" style="aspect-ratio:290/554"><img src="assets/byhand/phone2.png" alt="My Pantry screen on a phone" style="height:149.08%;left:-193.95%;top:-14.25%;width:379.89%"></div>
+ </div></div>
+
+ <div class="blk tint"><div class="wrap">
+  <div class="shead"><p class="eyebrow">02 <svg class="emoon" viewBox="0 0 24 24" aria-hidden="true"><path d="M20.6 14.6A8.6 8.6 0 0 1 9.4 3.4a8.6 8.6 0 1 0 11.2 11.2z"/></svg> Process</p><h2>Design process</h2></div>
+  <ol class="steps"><li><span class="num lav">1</span><h3>Research</h3><p>Research included a user persona template.</p></li><li><span class="num lav">2</span><h3>Ideation</h3><p>Ideation included a user flow &amp; wireframes.</p></li><li><span class="num lav">3</span><h3>Design</h3><p>Design included a visual concept &amp; design system.</p></li><li><span class="num lav">4</span><h3>Testing</h3><p>Testing included an interactive prototype &amp; editing.</p></li></ol>
+ </div></div>
+
+ <div class="blk"><div class="wrap">
+  <div class="shead"><p class="eyebrow">03 <svg class="emoon" viewBox="0 0 24 24" aria-hidden="true"><path d="M20.6 14.6A8.6 8.6 0 0 1 9.4 3.4a8.6 8.6 0 1 0 11.2 11.2z"/></svg> Research</p><h2>User persona</h2></div>
+  <article class="c-card persona">
+   <div class="who"><img src="assets/byhand/persona.png" alt="Samantha Burns" width="120" height="120"><h3>Samantha Burns, 22</h3><p>Recent graduate</p></div>
+   <div><h4>Her problem</h4><p>She works 5 days a week, so will end up picking up fast food on the way home. She’s feeling a decline in her mood and energy, and barely has the fuel to get through the day. For the long days and focusing, she wants to feel more energized &amp; prepared.</p></div>
+   <div><h4>She’s already tried</h4><p>Bought ingredients to follow an online recipe, which assumed she already knew basic cooking skills. She wasn’t sure what she did wrong, but the meal didn’t come out the best. Ended up wasting a ton of ingredients because she’s wasn’t sure how to reuse them.</p></div>
+  </article>
+ </div></div>
+
+ <div class="blk tint"><div class="wrap">
+  <div class="shead"><p class="eyebrow">04 <svg class="emoon" viewBox="0 0 24 24" aria-hidden="true"><path d="M20.6 14.6A8.6 8.6 0 0 1 9.4 3.4a8.6 8.6 0 1 0 11.2 11.2z"/></svg> Research</p><h2>What other cooking apps were missing</h2><p class="lede">I researched cooking apps and websites to find what they were missing for beginners who don&rsquo;t know where to start, and what I could do to make cooking more interesting and useful for them. These are the gaps I set out to fill.</p></div>
+  <div class="lessons"><article class="c-card lesson"><div class="lt"><span class="num sm">1</span><h3>Teach the basics of the basics first</h3></div><div><h4>What I saw</h4><p>Most cooking apps and websites were just straight-up recipes. They assumed you already knew the basics, so a beginner had nowhere to start.</p></div><div><h4>What I did in by hand.</h4><p>Ingredient Playground teaches skills before recipes, like all the different ways to cook an egg, so Sam learns techniques she can use with anything in her kitchen.</p></div></article><article class="c-card lesson"><div class="lt"><span class="num sm">2</span><h3>Cook with what you already have</h3></div><div><h4>What I saw</h4><p>Following a recipe usually meant buying a list of new ingredients for a single meal, and whatever was left over often went to waste.</p></div><div><h4>What I did in by hand.</h4><p>My Pantry starts with what Sam already has. She taps the ingredients in her kitchen and the app shows her what she can make with them.</p></div></article><article class="c-card lesson"><div class="lt"><span class="num sm">3</span><h3>Make it a place to learn, not just to look things up</h3></div><div><h4>What I saw</h4><p>The apps were built for people who already knew what they wanted to make, not for someone trying to get better at cooking.</p></div><div><h4>What I did in by hand.</h4><p>A short survey at sign-up learns her skill level, and every meal she finishes is saved to her cookbook with her own photo, so she can see herself improving.</p></div></article></div>
+ </div></div>
+
+ <div class="blk"><div class="wrap g-flow">
+  <div><div class="shead"><p class="eyebrow">05 <svg class="emoon" viewBox="0 0 24 24" aria-hidden="true"><path d="M20.6 14.6A8.6 8.6 0 0 1 9.4 3.4a8.6 8.6 0 1 0 11.2 11.2z"/></svg> Ideation</p><h2>User flow</h2><p class="lede">Designed to be simple and easy to navigate. Sam learns to use what’s already in her pantry, picks up basic skills, and saves each meal to her cookbook, slowly going from beginner to cooking with confidence.</p></div></div>
+  <div class="flowbox">    <div class="flowmap" >
+      <img src="assets/byhand/flow_lines.svg" alt="" style="position:absolute;inset:0;width:100%;height:100%">
+      <div class="n dark" style="left:178.5px;top:0">Welcome</div>
+      <div class="n" style="left:0;top:42.5px">Log in</div>
+      <div class="n" style="left:178.5px;top:42.5px">Sign up</div>
+      <div class="n" style="left:357px;top:42.5px">Survey</div>
+      <div class="n fill" style="left:178.5px;top:85px">Home</div>
+      <div class="n fill" style="left:0;top:127.5px">My Pantry</div>
+      <div class="n fill" style="left:178.5px;top:127.5px">Ingredient Playground</div>
+      <div class="n fill" style="left:357px;top:127.5px">Menu</div>
+      <div class="n" style="left:0;top:170px">Pick Pantry Ingredients</div>
+      <div class="n" style="left:178.5px;top:170px">Pick ingredient</div>
+      <div class="n" style="left:0;top:212.5px">Recipe page</div>
+      <div class="n" style="left:178.5px;top:212.5px">Pick technique</div>
+      <div class="n" style="left:0;top:255px">Step-by-step</div>
+      <div class="n" style="left:178.5px;top:255px">Video</div>
+      <div class="n" style="left:89.25px;top:297.5px">Finish + photo</div>
+      <div class="n dark" style="left:89.25px;top:340px">Saved to Cookbook</div>
+      <div class="n sm" style="left:380.8px;top:170px">Profile</div>
+      <div class="n sm" style="left:380.8px;top:212.5px">Settings</div>
+      <div class="n sm" style="left:380.8px;top:255px">Privacy</div>
+      <div class="n sm" style="left:380.8px;top:297.5px">Log out</div>
+    </div></div>
+ </div></div>
+
+ <div class="blk tint"><div class="wrap">
+  <div class="shead"><p class="eyebrow">06 <svg class="emoon" viewBox="0 0 24 24" aria-hidden="true"><path d="M20.6 14.6A8.6 8.6 0 0 1 9.4 3.4a8.6 8.6 0 1 0 11.2 11.2z"/></svg> Visual design</p><h2>Brand identity</h2></div>
+  <div class="g-2 brand">
+   <div class="c-card">
+    <h3>The name</h3><p>The name byhand represents the accomplished feeling of learning the foundations and essentials to cook from scratch. Not buying takeout, not following a recipe word-for-word, simply cooking for yourself by hand.</p>
+    <h3 style="margin-top:22px">The icon</h3><p>The icon builds upon the act of cooking from scratch. The bowl and whisk represents an app that allows you to learn simply.</p>
+   </div>
+   <div class="icons-card"><div class="pc " style="aspect-ratio:396/219"><img src="assets/byhand/icons.png" alt="by hand. app icon on a home screen" style="height:152.1%;left:0;top:-52.1%;width:100%"></div></div>
+  </div>
+  <div class="palette"><div class="sw"><span style="background:#F8ECDC"></span><b>Cream</b><i>#F8ECDC</i></div><div class="sw"><span style="background:#F5F5F4"></span><b>White</b><i>#F5F5F4</i></div><div class="sw"><span style="background:#ABCDEB"></span><b>Sky</b><i>#ABCDEB</i></div><div class="sw"><span style="background:#205C90"></span><b>Navy</b><i>#205C90</i></div><div class="sw"><span style="background:#956EB9"></span><b>Purple</b><i>#956EB9</i></div><div class="sw"><span style="background:#6A4648"></span><b>Cocoa</b><i>#6A4648</i></div><div class="sw"><span style="background:#FF6D55"></span><b>Coral</b><i>#FF6D55</i></div><div class="sw"><span style="background:#6B6B68"></span><b>Gray</b><i>#6B6B68</i></div></div>
+  <p class="cap center">The color palette is built around purples and blues, chosen for the approachable and uplifting feeling it brings to the app. It adds vibrance and a friendly feeling to the overall design.</p>
+  <div class="g-2 types">
+   <div class="c-card type"><p class="aa" style="font-family:Fredoka;font-weight:500">Aa</p><h4>Header: Fredoka Medium</h4><p>Friendly and human, with soft round corners.</p></div>
+   <div class="c-card type"><p class="aa" style="font-family:Gayathri">Aa</p><h4>Body: Gayathri Regular</h4><p>Personable, yet readable throughout the app.</p></div>
+  </div>
+ </div></div>
+
+ <div class="blk"><div class="wrap">
+  <div class="shead"><p class="eyebrow">07 <svg class="emoon" viewBox="0 0 24 24" aria-hidden="true"><path d="M20.6 14.6A8.6 8.6 0 0 1 9.4 3.4a8.6 8.6 0 1 0 11.2 11.2z"/></svg> Final design</p><h2>Screen walkthrough</h2></div>
+  <div class="c-card wt">
+   <h3>Welcome, sign up or log in</h3>
+   <div class="wt-grid">
+    <img class="shot" src="assets/byhand/s4.png" alt="Welcome screen" width="145" height="296" loading="lazy"><img class="shot" src="assets/byhand/s5.png" alt="Log in screen" width="145" height="296" loading="lazy">
+    <img class="shot" src="assets/byhand/s6-phone.png" alt="Sign up screen" width="145" height="296" loading="lazy">
+    <div class="wt-mid"><p>You have the option to log in or sign up when you first open the app. Signing up immediately directs you to a survey, so that the app can learn about your cooking skills and plan your experience accordingly.</p>
+     <span class="wt-l1" aria-hidden="true"></span><span class="wt-l2" aria-hidden="true"></span></div>
+    <img class="shot" src="assets/byhand/s7.png" alt="Survey question: how comfortable are you with cooking?" width="145" height="296" loading="lazy"><img class="shot" src="assets/byhand/s8.png" alt="Survey question: what do you struggle with?" width="145" height="296" loading="lazy"><img class="shot" src="assets/byhand/s9.png" alt="Survey question: what do you want to learn?" width="145" height="296" loading="lazy">
+   </div>
+  </div>
+  <div class="g-3 wt3">
+   <article class="c-card"><div class="screens two"><img class="shot" src="assets/byhand/s16.png" alt="Home screen" width="153" height="312" loading="lazy"><img class="shot" src="assets/byhand/s17.png" alt="Menu screen" width="153" height="312" loading="lazy"></div><h3>Home screen</h3><p>The home screen greets Sam and gives her four big, illustrated cards: My Pantry, Ingredient Playground, My Cookbook and Around the World. Each card uses a color from the palette and a simple line drawing, so she can tell them apart at a glance.</p><p>The menu keeps her profile, privacy, settings and log out out of the way until she needs them.</p></article>
+   <article class="c-card"><div class="screens one"><img class="shot" src="assets/byhand/s18.png" alt="My Pantry screen" width="153" height="311" loading="lazy"></div><h3>My Pantry</h3><p>Sam taps the ingredients she already has, and the app shows what she can make with them. Every recipe shows a photo and an estimated time, so she can choose based on how tired she is and what looks good. The coral "Try this" button is the only action on each recipe, so the next step is always clear.</p></article>
+   <article class="c-card"><div class="screens one"><img class="shot" src="assets/byhand/s19.png" alt="Ingredient Playground screen" width="154" height="314" loading="lazy"></div><h3>Ingredient Playground</h3><p>Ingredient Playground teaches skills instead of recipes. Each ingredient card lists the ways to cook it (boil it, fry it, mash it), so Sam learns techniques she can use with anything in her kitchen. Nutrition is one tap away without crowding the card.</p></article>
+  </div>
+ </div></div>
+
+ <div class="blk tint"><div class="wrap">
+  <div class="shead"><p class="eyebrow">08 <svg class="emoon" viewBox="0 0 24 24" aria-hidden="true"><path d="M20.6 14.6A8.6 8.6 0 0 1 9.4 3.4a8.6 8.6 0 1 0 11.2 11.2z"/></svg> Key flows</p><h2>My Pantry: cooking a recipe</h2><p class="lede">From picking a recipe to saving it in her cookbook, in four screens.</p></div>
+  <div class="g-4 flowshots">
+   <figure><img class="shot" src="assets/byhand/app_bfr.png" alt="Recipe screen" width="104" height="225" loading="lazy"><figcaption><b>Recipe</b>Time, nutrition and ingredients up front, then a choice: step-by-step or video.</figcaption></figure>
+   <figure><img class="shot" src="assets/byhand/app_steps.png" alt="Step-by-step screen" width="104" height="225" loading="lazy"><figcaption><b>Step-by-step</b>Short numbered steps in plain language, with one Finish button.</figcaption></figure>
+   <figure><img class="shot" src="assets/byhand/app_camera.png" alt="Camera screen" width="104" height="225" loading="lazy"><figcaption><b>Camera</b>Sam snaps a photo of what she made, so her cookbook fills with her own food.</figcaption></figure>
+   <figure><img class="shot" src="assets/byhand/app_saved.png" alt="Saved to Cookbook screen" width="104" height="225" loading="lazy"><figcaption><b>Saved to Cookbook</b>A celebration screen with what she made, how long it took and a rating.</figcaption></figure>
+  </div>
+  <div class="shead" style="margin-top:72px"><h2>Ingredient Playground: eggs</h2><p class="lede">Picking an ingredient and a way to cook it turns one ingredient into a lesson.</p></div>
+  <div class="g-eggs">
+   <figure><img class="shot" src="assets/byhand/app_eggs.png" alt="Eggs screen" width="145" height="314" loading="lazy"><figcaption><b>Eggs: Fry it</b>Four options (sunny side, over easy, over medium, over hard) give her four lessons from one egg. A video tutorial sits underneath for visual learners.</figcaption></figure>
+   <div class="eggs-r">
+    <figure><img class="shot wide" src="assets/byhand/app_sunny.png" alt="Sunny side steps" width="290" height="101" loading="lazy"><figcaption><b>Step-by-step: Sunny side</b>Choosing an option fills in short steps, so she learns the technique without a full recipe.</figcaption></figure>
+    <figure class="nut"><img class="shot" src="assets/byhand/app_nutrition.png" alt="Nutrition pop-up" width="110" height="182" loading="lazy"><figcaption><b>Nutrition pop-up</b>Nutrition opens in a pop-up, so the facts are there when she wants them without cluttering the lesson.</figcaption></figure>
+   </div>
+  </div>
+ </div></div>
+
+ <div class="blk"><div class="wrap">
+  <div class="shead"><p class="eyebrow">09 <svg class="emoon" viewBox="0 0 24 24" aria-hidden="true"><path d="M20.6 14.6A8.6 8.6 0 0 1 9.4 3.4a8.6 8.6 0 1 0 11.2 11.2z"/></svg> Reflection</p><h2>Looking back</h2></div>
+  <div class="refl"><article class="c-card"><span class="num sm">1</span><h3>What I would change</h3><p>I would test the app with people who don't cook much, to see if the survey makes sense and if they know where to start. I would also show progress in Ingredient Playground so Sam can see which skills she has already learned.</p></article><article class="c-card"><span class="num sm">2</span><h3>What I would build next</h3><p>The My Cookbook and Around the World screens, a shopping list that adds missing ingredients from a recipe, and skill badges that reward Sam as she learns new techniques, so learning to cook feels like progress.</p></article><article class="c-card"><span class="num sm">3</span><h3>Takeaways</h3><p>Designing for someone who is tired after work meant cutting some steps, so that every screen has one clear next action. Building my own components (labels, survey questions, radio buttons and star ratings) kept the screens consistent and made it faster to design new ones.</p></article></div>
+ </div></div>
+
+ <footer class="cs-foot"><div class="wrap"><h3>Thanks for reading!</h3><p>Paloma Moon <svg class="emoon" viewBox="0 0 24 24" aria-hidden="true"><path d="M20.6 14.6A8.6 8.6 0 0 1 9.4 3.4a8.6 8.6 0 1 0 11.2 11.2z"/></svg> UX/UI Design: by hand, 2026</p></div></footer>
+  <div class="nextp"><a href="#moolah"><img src="assets/moolah/laptop.png" alt="" style="background:#ffb9d3"><span><small>Next project</small><b>Get Moolah</b></span><span class="arr">→</span></a></div>
+</section>
+
+<!-- ======================================================= -->
+<!--                      GET MOOLAH                         -->
+<!-- ======================================================= -->
+<section id="moolah" class="study view cs cs-gm">
+ <div class="crumb"><a href="#work">← All works</a></div>
+ <header class="blk hero2"><span class="dec moon-ht" aria-hidden="true"></span><span class="dec burst-ht" aria-hidden="true"></span><div class="wrap g-hero">
+  <div>
+   <p class="eyebrow">Case Study <svg class="emoon" viewBox="0 0 24 24" aria-hidden="true"><path d="M20.6 14.6A8.6 8.6 0 0 1 9.4 3.4a8.6 8.6 0 1 0 11.2 11.2z"/></svg> Website</p>
+   <h1 class="cs-logo"><img src="assets/moolah/logo.png" alt="Get Moolah" width="427" height="133"></h1>
+   <p class="lede big">Learn to save &amp; budget while earning.</p>
+   <dl class="meta"><div><dt>Role</dt><dd>UX/UI student designer</dd></div><div><dt>Timeline</dt><dd>5 weeks</dd></div><div><dt>Tools</dt><dd>Figma, Adobe Illustrator</dd></div><div><dt>Platform</dt><dd>Desktop</dd></div></dl>
+  </div>
+  <div class="pc hero-img" style="aspect-ratio:602/484"><img src="assets/moolah/laptop.png" alt="Get Moolah loading screen on a laptop" style="height:127.99%;left:-26.36%;top:-17.69%;width:154.26%"></div>
+ </div>
+ <div class="wrap"><div class="c-card glance"><div><h4>The problem</h4><p>Banking sites are plain and bury your goals, so saving feels like a chore.</p></div><div><h4>What I made</h4><p>A desktop banking site where Moolah the pig cheers you on and saving earns you reward points.</p></div><div><h4>My role</h4><p>UX/UI student designer: research, wireframes, branding, mascot and final screens.</p></div><div><h4>The result</h4><p>Four core screens with every state, from a good month to falling behind, plus a rewards screen.</p></div></div></div>
+</header>
+
+ <div class="blk"><div class="wrap">
+  <div class="shead"><p class="eyebrow">01 <svg class="emoon" viewBox="0 0 24 24" aria-hidden="true"><path d="M20.6 14.6A8.6 8.6 0 0 1 9.4 3.4a8.6 8.6 0 1 0 11.2 11.2z"/></svg> The challenge</p><h2>Banking that motivates you</h2></div>
+  <div class="g-pig">
+   <img class="pig-hero" src="assets/moolah/pig_hero.svg" alt="Moolah the pig" width="260" height="234">
+   <div class="chal"><svg class="tail" viewBox="0 0 160 100" aria-hidden="true"><path d="M160 0C126 28 62 43 13 51.4C7 52.7 4.7 59.7 9.8 63.1C36.6 81.1 98 92 160 100Z" fill="#fff"/></svg>
+    <div><h3>Problem</h3><p>Banking sites are often plain, and lack personality. Don’t you want a website that motivates you to check it everyday? Sites also don’t make the users goal clear most of the time.</p></div>
+    <div><h3>Solution</h3><p>GetMoolah provides you a visually interesting site that specializes to help you reach your goals. Not only does the mascot pig motivate and update you, you earn points that help with your finances.</p></div>
+   </div>
+  </div>
+ </div></div>
+
+ <div class="blk tint"><div class="wrap">
+  <div class="shead"><p class="eyebrow">02 <svg class="emoon" viewBox="0 0 24 24" aria-hidden="true"><path d="M20.6 14.6A8.6 8.6 0 0 1 9.4 3.4a8.6 8.6 0 1 0 11.2 11.2z"/></svg> Process</p><h2>Design process</h2></div>
+  <ol class="steps"><li><span class="num gold">1</span><h3>Research</h3><p>Research included a user persona template.</p></li><li><span class="num gold">2</span><h3>Ideation</h3><p>Ideation included a user flow &amp; wireframes.</p></li><li><span class="num gold">3</span><h3>Design</h3><p>Design included a visual concept &amp; design system.</p></li><li><span class="num gold">4</span><h3>Testing</h3><p>Testing included an interactive prototype &amp; editing.</p></li></ol>
+ </div></div>
+
+ <div class="blk"><div class="wrap">
+  <div class="shead"><p class="eyebrow">03 <svg class="emoon" viewBox="0 0 24 24" aria-hidden="true"><path d="M20.6 14.6A8.6 8.6 0 0 1 9.4 3.4a8.6 8.6 0 1 0 11.2 11.2z"/></svg> Research</p><h2>User persona</h2></div>
+  <article class="c-card persona">
+   <div class="who"><img src="assets/moolah/persona.png" alt="Kiki Papi" width="120" height="120"><h3>Kiki Papi, 20</h3><p>Fast food worker</p></div>
+   <div><h4>Her problem</h4><p>She works 2 jobs just to scrape by. What makes it hard for her to save are bills such as car insurance, gas, getting groceries, basically having a life. Her extra money she tends to spend, and she struggles with motivation.</p></div>
+   <div><h4>What is her goal?</h4><p>She needs $1,500 by the the 1st of January 2027. For nothing in particular, just so she can budget and start seeing progress in her saving.</p></div>
+  </article>
+ </div></div>
+
+ <div class="blk tint"><div class="wrap">
+  <div class="shead"><p class="eyebrow">04 <svg class="emoon" viewBox="0 0 24 24" aria-hidden="true"><path d="M20.6 14.6A8.6 8.6 0 0 1 9.4 3.4a8.6 8.6 0 1 0 11.2 11.2z"/></svg> Visual design</p><h2>Brand identity</h2></div>
+  <div class="g-2 brand">
+   <div class="c-card"><h3>The name</h3><p>The name GetMoolah represents a funny, catchy website that pushes you to save, budget, make goals, reach those goals, and achieve Moolah!</p></div>
+   <div class="c-card logo-card"><img src="assets/moolah/logo.png" alt="Get Moolah logo" width="279" height="87"></div>
+  </div>
+  <div class="palette five"><div class="sw"><span style="background:#FFB9D3"></span><b>Pink</b><i>#FFB9D3</i></div><div class="sw"><span style="background:#F5F5F4"></span><b>Off-white</b><i>#F5F5F4</i></div><div class="sw"><span style="background:#C2EDB1"></span><b>Mint</b><i>#C2EDB1</i></div><div class="sw"><span style="background:#5BBE33"></span><b>Green</b><i>#5BBE33</i></div><div class="sw"><span style="background:#FFC835"></span><b>Gold</b><i>#FFC835</i></div></div>
+  <p class="cap center">The color palette is built around pinks and greens, with a bright yellow emulating money and earning. The purpose is to create a welcoming and attractive overall design.</p>
+  <div class="g-2 types">
+   <div class="c-card type"><p class="aa" style="font-weight:800">Aa</p><h4>Header: Inter Extra Bold</h4><p>Strong and readable, with enough weights for effective headers.</p></div>
+   <div class="c-card type"><p class="aa" style="font-family:'Istok Web'">Aa</p><h4>Body: Istok Web Regular</h4><p>A little personality, still professional and readable on desktop.</p></div>
+  </div>
+ </div></div>
+
+ <div class="blk"><div class="wrap">
+  <div class="shead"><p class="eyebrow">05 <svg class="emoon" viewBox="0 0 24 24" aria-hidden="true"><path d="M20.6 14.6A8.6 8.6 0 0 1 9.4 3.4a8.6 8.6 0 1 0 11.2 11.2z"/></svg> Mascot</p><h2>Moolah the pig</h2></div>
+  <div class="pig-intro"><img src="assets/moolah/pig_big.svg" alt="Moolah the pig mascot" width="300" height="270"><p>Kiki struggles with motivation, and most banking sites feel plain and cold. Moolah the pig talked to her in its own voice: Moolah celebrates every deposit, warns her before she overspends, gives her insight, tips, and more! Moolah’s comments makes checking her money feel fun instead of stressful.</p></div>
+  <div class="pigs">    <div class="pigcard"><h4>Dashboard</h4>
+      <div class="row" style="gap:13px"><img src="assets/moolah/pig_dash.svg" alt="" style="width:82.22px;height:74px">
+        <div class="bub" style="width:142.78px;height:80.11px"><img src="assets/moolah/bub_dash.svg" alt=""><p style="left:31.43px;top:11.67px;width:101.47px;font-size:12.57px;line-height:1.29">Ready to<br>make some<br>money moves!?</p></div></div></div>
+    <div class="pigcard"><h4>On Track</h4>
+      <div class="row" style="gap:11.9px"><img src="assets/moolah/pig_ontrack.svg" alt="" style="width:82.44px;height:74.2px">
+        <div class="bub" style="width:145.65px;height:81.73px"><img src="assets/moolah/bub_ontrack.svg" alt=""><p style="left:31.15px;top:21.07px;width:103.5px;font-size:12.82px;line-height:1.3;white-space:normal">$900 saved?!<br>You’re on track!</p></div></div></div>
+    <div class="pigcard"><h4>Behind</h4>
+      <div class="row" style="gap:13.75px"><img src="assets/moolah/pig_behind.svg" alt="" style="width:75.08px;height:67.68px">
+        <div class="bub" style="width:150.17px;height:75.08px"><img src="assets/moolah/bub_behind.svg" alt=""><p style="left:30.28%;right:14.45%;top:22.54%;font-size:12.69px">We're a little<br>behind… let's<br>catch up!</p></div></div></div>
+    <div class="pigcard"><h4>Goal Met</h4>
+      <div class="row" style="gap:13.9px"><img src="assets/moolah/pig_goal.svg" alt="" style="width:76px;height:68.5px">
+        <div class="bub" style="width:152px;height:76px"><img src="assets/moolah/bub_goal.svg" alt=""><p style="left:30.99%;right:13.75%;top:22.54%;font-size:12.85px">WE DID IT!<br>$1,500 saved.<br>SO proud!</p></div></div></div>
+    <div class="pigcard"><h4>Transfer</h4>
+      <div style="position:relative;width:247px;height:75px">
+        <img src="assets/moolah/pig_transfer.svg" alt="" style="position:absolute;left:12px;top:4px;width:71px;height:64px">
+        <div class="bub" style="position:absolute;left:95px;top:1px;width:142px;height:71px"><img src="assets/moolah/bub_transfer.svg" alt=""><p style="left:33.8%;right:17.61%;top:22.54%;font-size:12px">$100 closer!<br>Only $500<br>to go!</p></div></div></div>
+    <div class="pigcard"><h4>Rewards</h4>
+      <div class="row" style="gap:14.7px"><img src="assets/moolah/pig_rewards.svg" alt="" style="width:75px;height:67.6px">
+        <div class="bub" style="width:150px;height:75px"><img src="assets/moolah/bub_rewards.svg" alt=""><p style="left:31.02%;right:14.31%;top:21.2%;font-size:12.68px">550 points?!<br>Treat yourself<br>(responsibly)!</p></div></div></div></div>
+  </div>
+ </div></div>
+
+ <div class="blk tint"><div class="wrap">
+  <div class="shead"><p class="eyebrow">06 <svg class="emoon" viewBox="0 0 24 24" aria-hidden="true"><path d="M20.6 14.6A8.6 8.6 0 0 1 9.4 3.4a8.6 8.6 0 1 0 11.2 11.2z"/></svg> Research</p><h2>What I learned from other banking apps</h2><p class="lede">Before designing, I researched five banking websites. For each one, I looked at where the goal lives, what the empty states say, how a transfer is confirmed or fails, and what the charts show. These are the five lessons I brought to Get Moolah.</p></div>
+  <div class="apps"><span>Capital One</span><span>Rocket Money</span><span>Fidelity</span><span>Monarch</span><span>Ally</span></div>
+  <div class="lessons"><article class="c-card lesson"><div class="lt"><span class="num sm">1</span><h3>Put the goal first</h3></div><div><h4>What I saw</h4><p>In <b>Ally</b>, goals hide behind a tiny button. <b>Capital One</b> and <b>Monarch</b> keep them off the main screen or tucked away in a sidebar.</p></div><div><h4>What I did in Get Moolah</h4><p>Kiki's $1,500 goal is the first card on her dashboard and has its own tab in the nav, so saving is never something she has to go looking for.</p></div></article><article class="c-card lesson"><div class="lt"><span class="num sm">2</span><h3>Show the whole picture at a glance</h3></div><div><h4>What I saw</h4><p><b>Ally</b>, <b>Rocket Money</b> and <b>Monarch</b> show every account and upcoming charges right on the home screen. It was the most useful thing in all five apps.</p></div><div><h4>What I did in Get Moolah</h4><p>Her dashboard has an account overview so she always knows how much she has, and the Accounts page lists upcoming payments so bills don't surprise her.</p></div></article><article class="c-card lesson"><div class="lt"><span class="num sm">3</span><h3>Make every transfer clear</h3></div><div><h4>What I saw</h4><p><b>Fidelity</b> and <b>Ally</b> show a progress bar with each step of a transfer. <b>Monarch</b> just reloads the page after you schedule one, so you never know if it went through.</p></div><div><h4>What I did in Get Moolah</h4><p>Moving money is three numbered steps with a review panel that shows exactly what will change. Taking money out of her goal asks her to confirm first.</p></div></article><article class="c-card lesson"><div class="lt"><span class="num sm">4</span><h3>Let her down easy</h3></div><div><h4>What I saw</h4><p><b>Capital One</b>'s failed-transfer message is gentle instead of scary. The best empty states, like <b>Monarch</b>'s, tell you what to do next and give you a button to do it.</p></div><div><h4>What I did in Get Moolah</h4><p>When something goes wrong, Get Moolah tells her how to fix it: the exact amount she can move, or how much to save each month to catch up. Moolah the pig keeps the tone friendly.</p></div></article><article class="c-card lesson"><div class="lt"><span class="num sm">5</span><h3>One clear visual, not a wall of numbers</h3></div><div><h4>What I saw</h4><p><b>Rocket Money</b>'s Current Spend graph made changes over time easy to see. <b>Fidelity</b>'s home screen is text and numbers everywhere, and <b>Capital One</b> has no visual at all.</p></div><div><h4>What I did in Get Moolah</h4><p>The goal page has one big progress bar for saved vs. left, and fun money gets its own color, so she can read where she stands in a second.</p></div></article></div>
+ </div></div>
+
+ <div class="blk"><div class="wrap">
+  <div class="shead"><p class="eyebrow">07 <svg class="emoon" viewBox="0 0 24 24" aria-hidden="true"><path d="M20.6 14.6A8.6 8.6 0 0 1 9.4 3.4a8.6 8.6 0 1 0 11.2 11.2z"/></svg> Iteration</p><h2>Before &amp; after</h2><p class="lede">I started with grayscale wireframes to get the structure right before adding color. In the final screens, I cut each page down to fewer, bigger sections, put Kiki's goal first, and added Moolah the pig to talk to her.</p></div>
+  <div class="ba"><figure><img class="shotb" src="assets/moolah/wf1_dashboard.png" alt="Dashboard wireframe" width="224" height="159" loading="lazy"><figcaption><b>Dashboard: Wireframe</b></figcaption></figure><figure><img class="shotb" src="assets/moolah/f1_dashboard.png" alt="Dashboard final design" width="224" height="159" loading="lazy"><figcaption><b>Dashboard: Final</b></figcaption></figure><p>The wireframe had overview, quick actions, two goals and transactions all competing with no hierarchy. The final version leads with a greeting, her goal and fun money limit, her account overview so she’s not wondering how much money she has when she’s signed in, then her spending.</p></div><div class="ba"><figure><img class="shotb" src="assets/moolah/wf2_accounts.png" alt="Accounts wireframe" width="224" height="159" loading="lazy"><figcaption><b>Accounts: Wireframe</b></figcaption></figure><figure><img class="shotb" src="assets/moolah/f2_accounts.png" alt="Accounts final design" width="224" height="159" loading="lazy"><figcaption><b>Accounts: Final</b></figcaption></figure><p>Each account now has its balance with Deposit and Transfer right underneath, plus her linked cards and upcoming payments so bills don't surprise her. Quick actions are primary and easy to access if she wants to make an easy transaction.</p></div><div class="ba"><figure><img class="shotb" src="assets/moolah/wf3_goal.png" alt="Goal wireframe" width="224" height="159" loading="lazy"><figcaption><b>Goal: Wireframe</b></figcaption></figure><figure><img class="shotb" src="assets/moolah/f3_goal.png" alt="Goal final design" width="224" height="159" loading="lazy"><figcaption><b>Goal: Final</b></figcaption></figure><p>Her priority goal, saving $1,500 became one large bar showing what she has saved vs. what she has left, with goal activity beside it so she can see where her money came from. Fun money limit shows how much she has spent and how much she has remaining, with a different color bar to represent it is not necessarily a goal, but a budget. Past transactions shows her where she is spending her fun money.</p></div>
+ </div></div>
+
+ <div class="blk tint"><div class="wrap">
+  <div class="shead"><p class="eyebrow">08 <svg class="emoon" viewBox="0 0 24 24" aria-hidden="true"><path d="M20.6 14.6A8.6 8.6 0 0 1 9.4 3.4a8.6 8.6 0 1 0 11.2 11.2z"/></svg> Final design</p><h2>Screen walkthrough: reaching her goal</h2><p class="lede">The flow Kiki takes when things are going well: check in, save, and get rewarded.</p></div>
+  <div class="g-steps"><article class="c-card step"><img class="shotb" src="assets/moolah/f1_dashboard.png" alt="Dashboard" width="250" height="178" loading="lazy"><h3>1. Dashboard</h3><p>The first thing Kiki sees is her Moolah Goals card: $900 saved, $600 left. Moolah the pig greets her in her own voice, so checking her bank feels fun instead of stressful.</p></article><article class="c-card step"><img class="shotb" src="assets/moolah/s3_goal_ontrack.png" alt="Goal on track" width="250" height="178" loading="lazy"><h3>2. Goal: On track</h3><p>The goal page shows how far she is and what to do next. The pig says she's on track, the tip says to keep saving $200 a month, and Deposit money is the one yellow button.</p></article><article class="c-card step"><img class="shotb" src="assets/moolah/f4_move.png" alt="Transfer" width="250" height="178" loading="lazy"><h3>3. Transfer</h3><p>Moving money is three numbered steps: from, how much, and details. The review panel shows exactly what changes after the transfer, so there are no surprises.</p></article><article class="c-card step"><img class="shotb" src="assets/moolah/s5_goal_met.png" alt="Goal met" width="250" height="178" loading="lazy"><h3>4. Goal met</h3><p>When she hits the goal, the bar fills green, and a notification tells her she’s earned 500 Moolah points.</p></article><article class="c-card step"><img class="shotb" src="assets/moolah/r2_mine.png" alt="Rewards" width="250" height="178" loading="lazy"><h3>5. Rewards</h3><p>Her points take her to Moolah Rewards, where she can spend them on gas, groceries and car insurance, the exact things that make saving hard for her.</p></article></div>
+ </div></div>
+
+ <div class="blk"><div class="wrap">
+  <div class="shead"><p class="eyebrow">09 <svg class="emoon" viewBox="0 0 24 24" aria-hidden="true"><path d="M20.6 14.6A8.6 8.6 0 0 1 9.4 3.4a8.6 8.6 0 1 0 11.2 11.2z"/></svg> Edge cases</p><h2>Screen states: good vs. bad</h2><p class="lede">Kiki won't always be on track, so each screen has a version for when things aren’t going the best. The colors and the pig's message change, but the layout stays the same, so she always knows where to look.</p></div>
+  <div class="ba"><figure><img class="shotb" src="assets/moolah/s1_dash_good.png" alt="Dashboard good month" width="224" height="159" loading="lazy"><figcaption><b>Dashboard: A good month</b></figcaption></figure><figure><img class="shotb" src="assets/moolah/s2_dash_bad.png" alt="Dashboard bad month" width="224" height="159" loading="lazy"><figcaption><b>Dashboard: A bad month</b></figcaption></figure><p>In a good month the bars are green and the pig cheers her on. In a bad month her fun money bar turns red and the pig tells her to put the card down.</p></div><div class="ba"><figure><img class="shotb" src="assets/moolah/s3_goal_ontrack.png" alt="Goal on track" width="224" height="159" loading="lazy"><figcaption><b>Goal: On track</b></figcaption></figure><figure><img class="shotb" src="assets/moolah/s4_goal_behind.png" alt="Goal behind" width="224" height="159" loading="lazy"><figcaption><b>Goal: Behind</b></figcaption></figure><p>When she falls behind, a "Behind by $350" tag and an alert appear, and the tip changes to how much she needs to save each month to catch up.</p></div><div class="ba"><figure><img class="shotb" src="assets/moolah/s6_move_error.png" alt="Transfer validation error" width="224" height="159" loading="lazy"><figcaption><b>Transfer: Validation error</b></figcaption></figure><figure><img class="shotb" src="assets/moolah/s7_move_confirm.png" alt="Transfer destructive confirm" width="224" height="159" loading="lazy"><figcaption><b>Transfer: Destructive confirm</b></figcaption></figure><p>If she tries to move more than she has, the field turns red and tells her the exact amount she can move. Taking money out of her goal asks her to confirm first and shows how far behind it would put her.</p></div>
+ </div></div>
+
+ <div class="blk tint"><div class="wrap">
+  <div class="shead"><p class="eyebrow">10 <svg class="emoon" viewBox="0 0 24 24" aria-hidden="true"><path d="M20.6 14.6A8.6 8.6 0 0 1 9.4 3.4a8.6 8.6 0 1 0 11.2 11.2z"/></svg> Working with Claude</p><h2>Screen 5: rewards</h2><p class="lede">I gave Claude a brief and my component library, then critiqued what it made and redesigned the screen myself.</p></div>
+  <div class="g-2 rw">
+   <figure><img class="shotb" src="assets/moolah/r1_claude.png" alt="Rewards screen Claude made" width="224" height="159" loading="lazy"><figcaption><b>What Claude made</b></figcaption></figure>
+   <figure><img class="shotb" src="assets/moolah/r2_mine.png" alt="Rewards screen redesign" width="224" height="164" loading="lazy"><figcaption><b>My version</b></figcaption></figure>
+  </div>
+  <h3 class="rw-h">What Claude got wrong &amp; what I did to fix it</h3>
+  <div class="g-2 fixes"><div class="c-card"><p><b style="font-weight:600">Made-up numbers:</b> Claude invented her point balance, a 750 target, the rewards and their prices. I set the numbers myself so they match her goal: 500 points for reaching $1,500.</p></div><div class="c-card"><p><b style="font-weight:600">A chart she didn't need:</b> It showed her points in a donut chart, but points are just a number. I replaced it with one big balance and a Moolah coin.</p></div><div class="c-card"><p><b style="font-weight:600">No idea what Redeem does:</b> Nothing said what happens after she redeems. I added "How redeeming works": pick a reward, points come off, gift cards are emailed in minutes.</p></div><div class="c-card"><p><b style="font-weight:600">No reason for the points:</b> I added a "Cha-Ching! Points unlocked!" notification edited the points history, so she can see exactly where her points came from.</p></div></div>
+ </div></div>
+
+ <div class="blk"><div class="wrap">
+  <div class="shead"><p class="eyebrow">11 <svg class="emoon" viewBox="0 0 24 24" aria-hidden="true"><path d="M20.6 14.6A8.6 8.6 0 0 1 9.4 3.4a8.6 8.6 0 1 0 11.2 11.2z"/></svg> Reflection</p><h2>Looking back</h2></div>
+  <div class="refl"><article class="c-card"><span class="num sm">1</span><h3>What I would change</h3><p>I would animate Moolah the pig, and create more states for reactions, so that there isn't just one smiling reaction. I would change the accounts screen so that components aren’t floating around as much.</p></article><article class="c-card"><span class="num sm">2</span><h3>What I would build next</h3><p>A Transactions page, so Kiki can sort her spending by category. I would add reminders when she gets close to her fun money limit, before the bar turns red. I A mobile version of Get Moolah since she is checking her money between two jobs, and she could get reminders that way as well.</p></article><article class="c-card"><span class="num sm">3</span><h3>Takeaways</h3><p>Working with Claude showed me how much a clear brief and a real design system matter. When I told it who Kiki is and listed her steps in order, the layout followed that order. When my system was missing a piece, it made something up. Designing good and bad states also taught me to plan for the months when things don't go to plan, not just the ideal flow.</p></article></div>
+ </div></div>
+
+ <footer class="cs-foot"><div class="wrap"><h3>Thanks for reading!</h3><p>Paloma Moon <svg class="emoon" viewBox="0 0 24 24" aria-hidden="true"><path d="M20.6 14.6A8.6 8.6 0 0 1 9.4 3.4a8.6 8.6 0 1 0 11.2 11.2z"/></svg> UX/UI Design: Get Moolah, 2026</p></div></footer>
+  <div class="nextp"><a href="#byhand"><img src="assets/byhand/hero.png" alt="" style="background:#f8ecdc;object-position:58% 45%"><span><small>Next project</small><b>by hand.</b></span><span class="arr">→</span></a></div>
+</section>
+
+<footer class="site-foot"><span>© 2026 Paloma Moon · Graphic Designer &amp; Artist</span><nav><a href="#work">works</a><a href="#about">about</a><a href="#contact">contact</a></nav></footer>
+
+<div class="switch" role="group" aria-label="Background option (preview only)">
+  <em>Background</em>
+  <button type="button" data-l="framed">Framed</button>
+  <button type="button" data-l="full">Full width</button>
+</div>
+<div class="moon-cursor" aria-hidden="true"><svg viewBox="0 0 24 24"><path d="M20.6 14.6A8.6 8.6 0 0 1 9.4 3.4a8.6 8.6 0 1 0 11.2 11.2z"/></svg></div>
+<div class="lb" id="lb"><img alt=""></div>
+
+<script>
+{
+  const body = document.body;
+  let layout = 'framed';
+  try { layout = localStorage.getItem('cs-layout') || 'framed'; } catch (e) {}
+
+  // Scale the 640px artboards to the viewport.
+  function fit(){
+    const w = document.documentElement.clientWidth;
+    const z = layout === 'framed' ? Math.min(1.4, (w - (w > 760 ? 96 : 0)) / 640) : Math.min(1.5, w / 640);
+    document.querySelectorAll('.panel').forEach(p => p.style.setProperty('--z', z));
+  }
+
+  function setLayout(l){
+    layout = l;
+    body.classList.toggle('framed', l === 'framed');
+    body.classList.toggle('full', l === 'full');
+    document.querySelectorAll('.switch button').forEach(b => b.setAttribute('aria-pressed', b.dataset.l === l));
+    try { localStorage.setItem('cs-layout', l); } catch (e) {}
+    fit();
+  }
+  document.querySelectorAll('.switch button').forEach(b => b.addEventListener('click', () => setLayout(b.dataset.l)));
+
+  // Simple hash routing: #home, #work, #about, #contact, #byhand, #moolah
+  const VIEWS = ['home', 'work', 'about', 'contact', 'byhand', 'moolah'];
+  const TITLES = {home: 'Paloma Moon — Graphic Designer & Artist', work: 'My Works — Paloma Moon', about: 'About — Paloma Moon',
+    contact: 'Contact — Paloma Moon', byhand: 'by hand. — Paloma Moon', moolah: 'Get Moolah — Paloma Moon'};
+  // Moon that gently trails the cursor on the home page (mouse/trackpad only, off for reduced motion)
+  let onHome = false;
+  const cursor = document.querySelector('.moon-cursor');
+  const finePointer = matchMedia('(hover: hover) and (pointer: fine)').matches;
+  const calm = matchMedia('(prefers-reduced-motion: reduce)').matches;
+  if (finePointer && !calm) {
+    let tx = -100, ty = -100, x = -100, y = -100, running = false;
+    const step = () => {
+      x += (tx - x) * 0.14; y += (ty - y) * 0.14;
+      const tilt = Math.max(-25, Math.min(25, (tx - x) * 0.6));
+      cursor.style.transform = `translate(${x + 14}px, ${y + 12}px) rotate(${tilt}deg)`;
+      if (Math.abs(tx - x) + Math.abs(ty - y) > 0.3) requestAnimationFrame(step); else running = false;
+    };
+    addEventListener('mousemove', e => {
+      tx = e.clientX; ty = e.clientY;
+      if (!onHome) return;
+      if (x < -50) { x = tx; y = ty; }
+      cursor.classList.add('on');
+      if (!running) { running = true; requestAnimationFrame(step); }
+    });
+    document.documentElement.addEventListener('mouseleave', () => cursor.classList.remove('on'));
+  }
+
+  function route(){
+    const h = location.hash.slice(1);
+    const id = VIEWS.includes(h) ? h : 'home';
+    document.querySelectorAll('.view').forEach(v => v.classList.toggle('show', v.id === id));
+    body.classList.toggle('reading', id === 'byhand' || id === 'moolah');
+    const section = (id === 'byhand' || id === 'moolah') ? 'work' : id;
+    document.querySelectorAll('[data-nav]').forEach(a => a.classList.toggle('on', a.dataset.nav === section));
+    document.title = TITLES[id];
+    onHome = id === 'home';
+    if (onHome) { const h = document.querySelector('.hero'); h.classList.remove('play'); void h.offsetWidth; h.classList.add('play'); }
+    if (!onHome) cursor.classList.remove('on');
+    window.scrollTo(0, 0);
+    requestAnimationFrame(() => window.scrollTo(0, 0));
+    setTimeout(() => window.scrollTo(0, 0), 50);
+  }
+  addEventListener('hashchange', route);
+
+  // Click a screen to see it larger.
+  const lb = document.getElementById('lb'), lbImg = lb.querySelector('img');
+  document.querySelectorAll('.cs img.shot, .cs img.shotb').forEach(img => {
+    img.classList.add('zoomable');
+    img.addEventListener('click', () => { lbImg.src = img.src; lbImg.alt = img.alt; lb.classList.add('show'); });
+  });
+  lb.addEventListener('click', () => lb.classList.remove('show'));
+  addEventListener('keydown', e => { if (e.key === 'Escape') lb.classList.remove('show'); });
+
+  addEventListener('resize', fit);
+  setLayout(layout);
+
+  // Sections fade up as they scroll into view
+  const revealEls = document.querySelectorAll('.intro, .sec-head, .grid > .proj, .cta-band, .work-sec, .about-grid, .facts, .about-more');
+  if ('IntersectionObserver' in window) {
+    const io = new IntersectionObserver(es => es.forEach(e => { if (e.isIntersecting) { e.target.classList.add('in'); io.unobserve(e.target); } }), {threshold: .15, rootMargin: '0px 0px -40px 0px'});
+    revealEls.forEach(el => { el.classList.add('reveal'); io.observe(el); });
+  }
+  route();
+}
+</script>
+<button class="totop" id="totop" type="button" aria-label="Back to top"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 19V5M5 12l7-7 7 7" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"/></svg></button>
+<script>
+(function(){
+  /* back to top */
+  var tt=document.getElementById('totop');
+  addEventListener('scroll',function(){tt.classList.toggle('on',scrollY>900)},{passive:true});
+  tt.addEventListener('click',function(){scrollTo({top:0,behavior:matchMedia('(prefers-reduced-motion: reduce)').matches?'auto':'smooth'})});
+
+  /* contact form: compose an email */
+  var f=document.getElementById('cform'),er=document.getElementById('cform-err');
+  f.addEventListener('submit',function(e){
+    e.preventDefault();
+    var el=f.elements,n=el.namedItem('name').value.trim(),m=el.namedItem('email').value.trim(),t=el.namedItem('message').value.trim();
+    if(!n||!t||!/^[^@\s]+@[^@\s]+\.[^@\s]+$/.test(m)){er.textContent='Please add your name, a valid email and a message.';return}
+    er.textContent='';
+    location.href='mailto:paloma.l.moon@gmail.com?subject='+encodeURIComponent('Portfolio message from '+n)+'&body='+encodeURIComponent(t+'\n\n— '+n+' ('+m+')');
+  });
+
+  /* case study section rail */
+  document.querySelectorAll('.study.cs').forEach(function(st){
+    var nav=document.createElement('nav');nav.className='cs-rail';nav.setAttribute('aria-label','Sections');
+    var links=[];
+    st.querySelectorAll('.blk').forEach(function(b){
+      var h=b.querySelector('.shead');if(!h)return;
+      var eb=h.querySelector('.eyebrow').textContent.replace(/\s+/g,' ').trim();
+      var num=eb.slice(0,2),lab=h.querySelector('h2').textContent.trim();
+      var a=document.createElement('a');a.href='#';a.innerHTML=num+'<span>'+lab+'</span>';a.setAttribute('aria-label',num+' '+lab);
+      a.addEventListener('click',function(e){e.preventDefault();b.scrollIntoView({behavior:matchMedia('(prefers-reduced-motion: reduce)').matches?'auto':'smooth'})});
+      nav.appendChild(a);links.push([b,a]);
+    });
+    st.appendChild(nav);
+    function upd(){if(!st.classList.contains('show'))return;var y=innerHeight*0.4,cur=null;links.forEach(function(p){if(p[0].getBoundingClientRect().top<=y)cur=p[1]});links.forEach(function(p){p[1].classList.toggle('on',p[1]===cur)})}
+    addEventListener('scroll',upd,{passive:true});addEventListener('hashchange',function(){setTimeout(upd,100)});
+  });
+})();
+</script>
+</body>
+</html>
