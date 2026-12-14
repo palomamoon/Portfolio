@@ -1,0 +1,25 @@
+FIXING THE MISSING IMAGES ON VERCEL
+===================================
+
+STEP 1: Upload (adds the missing files in the right place)
+  1. Go to github.com/palomamoon/Portfolio
+  2. Click into the "assets" folder
+  3. Click "Add file" > "Upload files"
+  4. Drag in the 3 folders INSIDE portfolio-fix/assets:  ardiak, decor, fonts
+     (91 files in total. GitHub allows 100 per upload, so this fits in one go)
+  5. Make sure the file list shows paths like "ardiak/poster.jpg",
+     then click "Commit changes"
+  -> Check: the repo should now have assets/ardiak, assets/decor, assets/fonts
+
+STEP 2: Clean up (optional, deletes unused duplicates at the top level)
+  These are all copies that the website never uses. On the repo's main page,
+  open each one and delete it: for a folder, use the "..." menu > "Delete directory";
+  for a file, use the trash icon.
+    Folders:  ardiak   decor   fonts   me   type
+    Files:    apple-touch-icon.png   og-image.png   swirl.png   MIST ARDIAK.png
+              IMG_7204.HEIC  IMG_7205.HEIC  IMG_7208.HEIC
+              IMG_7209.HEIC  IMG_7210.HEIC  IMG_7211.HEIC
+  DO NOT delete: index.html, README.md, or the "assets" folder.
+
+STEP 3: Wait about 1 minute for Vercel to redeploy, then hard-refresh your site
+  (Cmd + Shift + R).
